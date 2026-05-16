@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Light Elf Studio v18 mirror axes</title>
+<style>
+:root{--bg:#0f1217;--panel:#171c24;--panel2:#10151d;--line:#2a3340;--text:#eef3f9;--muted:#aab5c3;--accent:#65c9ff;--ok:#7ce39a;--bad:#ff7474;--warn:#ffd283;--btn:#1c2633}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent} html,body{height:100%} body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;overscroll-behavior:none}
+button,input,select,textarea{font:inherit;color:var(--text);background:#0e131b;border:1px solid var(--line);border-radius:12px;padding:11px 12px} button{cursor:pointer;background:var(--btn);font-weight:650;min-height:44px} button:disabled{opacity:.42;cursor:not-allowed}.primary{background:#124965;border-color:#207aa8}.ok{background:#154429;border-color:#2a7d48}.danger{background:#4d1d1f;border-color:#7f3438}.ghost{background:#101722}.tiny{font-size:12px;min-height:34px;padding:7px 9px}.active{outline:2px solid var(--accent);outline-offset:-2px}.muted{color:var(--muted)}.warn{color:var(--warn)}
+.app{display:grid;grid-template-columns:minmax(420px,1fr) 390px;gap:12px;max-width:1420px;margin:0 auto;padding:12px;height:100%}.stage{min-height:0;display:flex;flex-direction:column;gap:10px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 28px rgba(0,0,0,.24)}
+.topbar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px}.title{font-weight:800;font-size:15px}.pill{font-size:12px;color:var(--muted);border:1px solid var(--line);background:#0d1219;border-radius:999px;padding:5px 9px;white-space:nowrap}.pill.ok{color:var(--ok)}.pill.bad{color:var(--bad)}
+.canvasBox{position:relative;flex:1;min-height:280px;padding:10px;display:flex;align-items:center;justify-content:center;background:#0b0e13;border-radius:18px;border:1px solid var(--line);overflow:hidden}#draw{display:block;width:min(100%,calc(100vh - 180px));max-width:850px;aspect-ratio:1/1;background:#fff;border-radius:14px;touch-action:none;box-shadow:0 16px 44px rgba(0,0,0,.38)}
+.toolDock{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;padding:8px}.toolDock button{padding:8px 5px;min-height:48px;font-size:12px}.toolDock button.active{background:#0e3144}.subtools{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:0 8px 8px}.subtools label{font-size:11px;color:var(--muted);display:block;margin:0 0 4px}.subtools input,.subtools select{width:100%;height:40px;padding:8px}.side{min-height:0;display:flex;flex-direction:column;gap:10px}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px}.tabs button{font-size:12px;min-height:40px;padding:8px}.tabContent{display:none;padding:12px;border-top:1px solid var(--line);overflow:auto}.tabContent.active{display:block}.side .panel{min-height:0}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.row{display:grid;gap:8px;margin-bottom:10px}label{font-size:12px;color:var(--muted);line-height:1.25}label.check{display:flex;gap:8px;align-items:center;color:var(--text);font-size:13px}input[type=checkbox]{width:auto;accent-color:#6cc7ff}input[type=range]{padding:0;height:38px;width:100%}textarea{width:100%;min-height:76px;resize:vertical}.status{font-size:12px;color:var(--muted);background:#0d1219;border:1px solid var(--line);border-radius:12px;padding:9px 10px;white-space:pre-wrap;line-height:1.35}.hint{font-size:12px;color:var(--muted);line-height:1.42;margin:8px 0 0}h2{font-size:13px;margin:0 0 10px}.frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}.frame{background:#0e141d;border:1px solid var(--line);border-radius:13px;padding:7px;cursor:pointer}.frame.active{outline:2px solid var(--accent);background:#142033}.frame canvas{width:100%;height:72px;background:#fff;border-radius:9px;display:block}.frame small{display:block;color:var(--muted);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}.objects{display:grid;gap:6px;max-height:210px;overflow:auto}.props{background:#101722;border:1px solid var(--line);border-radius:14px;padding:10px;margin:10px 0}.props h3{font-size:12px;margin:0 0 8px;color:var(--muted);font-weight:800}.props.disabled{opacity:.55}.props .smallnote{font-size:11px;color:var(--muted);line-height:1.35;margin-top:6px}.objectRow{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;background:#0e141d;border:1px solid var(--line);border-radius:10px;padding:7px 8px;font-size:12px}.objectRow.active{outline:2px solid var(--accent)}.log{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;max-height:155px;overflow:auto;background:#090c11;border:1px solid var(--line);border-radius:12px;padding:9px;white-space:pre-wrap}.fileInput{display:none} summary{cursor:pointer;font-weight:800;color:var(--text);padding:8px 0} details{border:1px solid var(--line);border-radius:14px;padding:8px 10px;background:#101722}
+@media(max-width:860px){
+  body{height:auto;min-height:100%;padding-bottom:env(safe-area-inset-bottom)}
+  .app{display:block;height:auto;padding:8px 8px calc(250px + env(safe-area-inset-bottom))}
+  .stage{gap:8px}
+  .topbar{position:sticky;top:0;z-index:20;background:rgba(15,18,23,.96);backdrop-filter:blur(10px);border-radius:14px}
+  .canvasBox{padding:6px;min-height:auto;margin-bottom:4px}
+  #draw{width:100%;max-width:none}
+  .toolDock{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:30;background:rgba(23,28,36,.97);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 38px rgba(0,0,0,.45);grid-template-columns:repeat(8,minmax(0,1fr));padding:7px;gap:5px}
+  .toolDock button{min-height:46px;font-size:11px;padding:6px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .subtools{position:fixed;left:8px;right:8px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:31;background:rgba(23,28,36,.98);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:16px;padding:8px;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+  .subtools>div{min-width:0}.subtools label{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.subtools input,.subtools select{width:100%;min-width:0;height:38px;padding:7px;font-size:12px}
+  .side{margin-top:10px;padding-bottom:calc(190px + env(safe-area-inset-bottom))}
+  .tabContent{max-height:none;padding-bottom:calc(190px + env(safe-area-inset-bottom));scroll-padding-bottom:calc(190px + env(safe-area-inset-bottom))}
+  .grid3{grid-template-columns:1fr}.grid2{grid-template-columns:1fr 1fr}.hideMobile{display:none}
+}
+@media(max-width:420px){
+  .app{padding-bottom:calc(238px + env(safe-area-inset-bottom))}
+  .toolDock{left:6px;right:6px;gap:4px;padding:6px}.toolDock button{min-height:43px;font-size:10px}
+  .subtools{left:6px;right:6px;bottom:calc(76px + env(safe-area-inset-bottom));padding:6px;gap:5px}.subtools input,.subtools select{height:35px;font-size:11px}.subtools label{font-size:10px}
+}
+
+/* v5: na telefonie ustawienia nie są już przyklejone nad paskiem narzędzi,
+   bo na części ekranów zachodziły na dock. */
+@media(max-width:860px){
+  .app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  .subtools{position:static;left:auto;right:auto;bottom:auto;z-index:auto;box-shadow:none;margin-bottom:0;background:var(--panel);grid-template-columns:repeat(3,minmax(0,1fr))}
+  .side{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+  .tabContent{padding-bottom:calc(86px + env(safe-area-inset-bottom));scroll-padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+}
+@media(max-width:430px){
+  .subtools{grid-template-columns:1fr 1fr}.subtools>div:nth-child(3){grid-column:1/-1}.app{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage">
+    <div class="panel topbar">
+      <div><div class="title">Light Elf Studio v18 mirror axes</div><div class="muted" style="font-size:12px">plansze · odręczne rysowanie · SVG/ILD · odbicie X/Y · skala obiektów · BLE</div></div>
+      <div style="display:flex;gap:6px;align-items:center"><span id="blePill" class="pill bad">BLE: brak</span><span id="framePill" class="pill">1/1</span></div>
+    </div>
+    <div class="canvasBox"><canvas id="draw" width="800" height="800"></canvas></div>
+    <div class="panel subtools">
+      <div><label>Kolor</label><select id="drawColor"><option value="1">czerwony</option><option value="2">zielony</option><option value="3">niebieski</option><option value="4">żółty</option><option value="5">cyan</option><option value="6">fiolet</option><option value="7" selected>biały/full</option></select></div>
+      <div><label>Limit planszy</label><input id="maxPoints" type="number" min="10" max="800" value="300"></div>
+      <div><label>Podgląd</label><select id="mobilePreviewMode"><option value="points" selected>oryginał + punkty</option><option value="laserOnly">tylko punkty lasera</option><option value="clean">czysty rysunek</option></select></div>
+    </div>
+    <div class="panel toolDock" id="toolDock">
+      <button data-tool="select" class="active">zazn.</button>
+      <button data-tool="pen">pióro</button>
+      <button data-tool="line">linia</button>
+      <button data-tool="ellipse">elipsa</button>
+      <button data-tool="rect">prost.</button>
+      <button id="btnClearFrameDock">wyczyść</button>
+      <button data-tool="eraser">gumka</button>
+      <button id="btnUndo">cofnij</button>
+    </div>
+  </div>
+
+  <div class="side">
+    <div class="panel">
+      <div class="tabs" id="tabs">
+        <button data-tab="drawTab" class="active">Rysuj</button>
+        <button data-tab="framesTab">Plansze</button>
+        <button data-tab="sendTab">Laser</button>
+        <button data-tab="projectTab">Projekt</button>
+      </div>
+
+      <div id="drawTab" class="tabContent active">
+        <h2>Rysowanie planszy</h2>
+        <div class="grid2 row">
+          <button id="btnClearFrame" class="danger">Wyczyść planszę</button>
+          <label class="check"><input id="onion" type="checkbox" checked> podrys poprzedniej</label>
+        </div>
+        <div class="grid2 row">
+          <label class="check"><input id="grid" type="checkbox" checked> siatka</label>
+          <label class="check"><input id="snap" type="checkbox"> przyciąganie do siatki</label>
+        </div>
+        <div class="grid2 row">
+          <label class="check"><input id="laserPreview" type="checkbox" checked> podgląd punktów lasera</label>
+          <label class="check"><input id="laserPreviewPoints" type="checkbox" checked> pokaż punkty</label>
+        </div>
+        <div class="grid2 row">
+          <div><label>Filtr pióra</label><input id="simplify" type="number" min="0" max="20" step="0.25" value="0"></div>
+          <div><label>Wygładzenie pióra (zwykle 0)</label><input id="smoothPasses" type="range" min="0" max="4" value="0"></div>
+        </div>
+
+        <div class="props" id="globalOptProps">
+          <h3>Globalna optymalizacja planszy</h3>
+          <div class="grid2 row">
+            <div><label>Limit punktów planszy</label><input id="framePointLimit" type="number" min="10" max="800" value="300"></div>
+            <div><label>Preset</label><select id="framePreset"><option value="650">lekko / 650 pkt</option><option value="350" selected>normalnie / 350 pkt</option><option value="180">mocno / 180 pkt</option><option value="100">bardzo mocno / 100 pkt</option></select></div>
+          </div>
+          <div class="grid2 row">
+            <button id="btnApplyFrameLimit" class="primary">Zastosuj do planszy</button>
+            <button id="btnApplyLimitAll">Zastosuj do wszystkich</button>
+          </div>
+          <div class="status" id="globalOptStatus">Limit działa dla całej planszy. Nie trzeba zaznaczać obiektów.</div>
+        </div>
+
+        <details class="row">
+          <summary class="hint">Edycja zaznaczonego obiektu — opcjonalnie</summary>
+          <div class="grid2 row" style="margin-top:10px">
+            <button id="btnDeleteSelected" class="danger">Usuń zaznaczone</button>
+            <button id="btnDuplicateSelected">Duplikuj obiekt</button>
+          </div>
+          <div class="grid2 row">
+            <button id="btnCenterSelected">Wyśrodkuj</button>
+            <button id="btnBack">Pod spód</button>
+          </div>
+          <div class="grid2 row">
+            <button id="btnFront">Na wierzch</button>
+            <button id="btnApplySelectedColor">Zmień kolor</button>
+          </div>
+
+          <div class="props" id="scaleProps">
+            <h3>Skalowanie zaznaczonego obiektu</h3>
+            <div class="grid2 row">
+              <div><label>Skala X, %</label><input id="scaleX" type="number" min="5" max="400" step="5" value="100"></div>
+              <div><label>Skala Y, %</label><input id="scaleY" type="number" min="5" max="400" step="5" value="100"></div>
+            </div>
+            <div class="grid3 row">
+              <button id="btnScale80">80%</button>
+              <button id="btnScale120">120%</button>
+              <button id="btnApplyScale" class="primary">Zastosuj skalę</button>
+            </div>
+            <div class="grid3 row">
+              <button id="btnFitSelected">Dopasuj do pola</button>
+              <button id="btnFlipX">Odbij X</button>
+              <button id="btnFlipY">Odbij Y</button>
+            </div>
+            <p class="hint">Skalowanie działa względem środka obiektu. To jest edycja geometrii: po użyciu obiekt faktycznie zmienia rozmiar.</p>
+          </div>
+          <div class="props" id="objectProps">
+            <h3>Ustawienia obiektu</h3>
+            <div class="grid2 row">
+              <div><label>Kolor obiektu</label><select id="selectedColor"><option value="1">czerwony</option><option value="2">zielony</option><option value="3">niebieski</option><option value="4">żółty</option><option value="5">cyan</option><option value="6">fiolet</option><option value="7">biały/full</option></select></div>
+              <div><label>Limit pkt/ścieżkę</label><input id="selectedPathLimit" type="number" min="3" max="240" value="0"></div>
+            </div>
+            <div class="grid2 row">
+              <div><label>Uproszczenie obiektu</label><input id="selectedSimplify" type="number" min="0" max="30" step="0.25" value="0"></div>
+              <div class="hint">Opcja precyzyjna. Na co dzień używaj limitu całej planszy powyżej.</div>
+            </div>
+            <div style="display:none">
+              <input id="selectedSmooth" type="number" value="0">
+              <input id="selectedSpacing" type="number" value="0">
+              <input id="selectedDwell" type="number" value="0">
+            </div>
+            <div class="grid2 row">
+              <button id="btnOptimizeSelected">Zastosuj opt. obiektu</button>
+              <button id="btnSimplifyFrame">Zastosuj opt. planszy</button>
+            </div>
+            <div class="row"><button id="btnSimplifyAll">Zastosuj opt. wszystkich plansz</button></div>
+            <div class="status" id="selectedStats">Brak zaznaczenia.</div>
+          </div>
+        </details>
+
+        <div style="display:none">
+          <textarea id="textInput">TEST</textarea>
+          <input id="textSize" type="number" value="86">
+          <input id="textUpper" type="checkbox" checked>
+          <input id="textAscii" type="checkbox" checked>
+          <button id="btnAddText">ukryty tekst</button>
+        </div>
+
+        <div class="status" id="drawStatus">Gotowe.</div>
+        <p class="hint">Główna praca: rysuj plansze i ustaw globalny limit punktów. Obiektowa optymalizacja jest schowana, bo zwykle wystarczy limit całej planszy.</p>
+        <h2 style="margin-top:14px">Obiekty bieżącej planszy</h2>
+        <div class="objects" id="objects"></div>
+      </div>
+
+      <div id="framesTab" class="tabContent">
+        <h2>Plansze sekwencji</h2>
+        <div class="grid2 row"><button id="btnNewFrame" class="primary">Dodaj planszę rysunkową</button><button id="btnDupFrame">Duplikuj planszę</button></div>
+        <div class="status warn">Tekst automatyczny jest wyłączony z głównego workflow. Najlepszy wynik dają ręcznie rysowane litery albo SVG zamieniony wcześniej na ścieżki.</div>
+        <div style="display:none">
+          <textarea id="textSlideText">TEST</textarea>
+          <input id="textSlideSize" type="number" value="110">
+          <button id="btnNewTextFrame">Dodaj planszę tekstową</button>
+        </div>
+        <div class="grid3 row"><button id="btnPrevFrame">← poprzednia</button><button id="btnNextFrame">następna →</button><button id="btnRenumber">Przenumeruj</button></div>
+        <div class="grid2 row"><button id="btnMoveUp">Przesuń w górę</button><button id="btnMoveDown">Przesuń w dół</button></div>
+        <div class="grid2 row"><button id="btnDeleteFrame" class="danger">Usuń planszę</button><button id="btnClearAllFrames" class="danger">Wyczyść projekt</button></div>
+        <div class="grid2 row"><div><label>Czas aktywnej planszy, s</label><input id="frameDuration" type="number" min="0.8" max="25.5" step="0.05" value="0.80"></div><div><label>Przerwa po planszy, ms</label><input id="frameGap" type="number" min="0" max="5000" step="25" value="80"></div></div>
+        <details class="row" open><summary class="hint">Czas ekspozycji wielu plansz</summary>
+          <div class="grid2" style="margin-top:10px"><div><label>Czas dla wszystkich plansz, s</label><input id="allFramesDuration" type="number" min="0.8" max="25.5" step="0.05" value="0.80"></div><button id="btnApplyDurationAll" class="primary">Ustaw wszystkim</button></div>
+          <div class="grid2 row"><button id="btnUseActiveDuration">Skopiuj czas aktywnej</button><button id="btnApplyGapAll">Ustaw tę przerwę wszystkim</button></div>
+          <p class="hint">Możesz nadal korygować czas pojedynczej planszy powyżej. Minimalny czas to 0,8 s — niżej laser potrafi nie nadążać.</p>
+        </details>
+        <div class="status" id="frameStatus">Plansza 1/1.</div>
+        <div class="frames" id="frames"></div>
+      </div>
+
+      <div id="sendTab" class="tabContent">
+        <h2>Połączenie i wysyłanie</h2>
+        <div class="grid2 row"><button id="btnConnect" class="primary">Połącz z laserem</button><button id="btnDisconnect" disabled>Rozłącz</button></div>
+        <div class="grid2 row"><button id="btnClearLaser" class="danger" disabled>Wyczyść laser</button><button id="btnTest" disabled>Test: prostokąt</button></div>
+        <div class="status" id="bleStatus">Niepołączono.</div>
+        <div class="grid2 row" style="margin-top:10px"><button id="btnSendCurrent" class="ok" disabled>Wyślij planszę</button><button id="btnPlayPhone" class="primary" disabled>Odtwarzaj raz</button></div>
+        <div class="grid2 row"><button id="btnAbort" class="danger" disabled>Przerwij transfer</button><button id="btnBleProbe" disabled>Sprawdź TX</button></div>
+        <div class="grid2 row"><label class="check"><input type="checkbox" id="fastBle" checked> szybki BLE / withoutResponse</label><label class="check"><input type="checkbox" id="autoFastDelay" checked> auto-opóźnienie</label></div>
+        <div style="display:none"><input id="picsPlay" type="checkbox"><input id="textStopTime" type="checkbox"></div>
+        <div class="grid2 row"><label class="check"><input id="sendClearBetween" type="checkbox"> czyść przed każdą planszą</label><span class="hint">Kolejność ścieżek jest porządkowana po cichu, bez osobnego przełącznika.</span></div><div style="display:none"><input id="routeOptimize" type="checkbox" checked></div>
+        <details class="row" open><summary class="hint">Orientacja wyjścia lasera</summary>
+          <div class="grid2 row" style="margin-top:10px">
+            <label class="check"><input id="mirrorX" type="checkbox"> odbij poziomo / X — lewo-prawo</label>
+            <label class="check"><input id="mirrorY" type="checkbox"> odbij pionowo / Y — góra-dół</label>
+          </div>
+          <p class="hint">To nie zmienia rysunku w projekcie. Odwraca tylko punkty wysyłane do lasera i podgląd „punktów lasera”. Przydatne, gdy projektor stoi odwrotnie albo obraz jest lustrzany.</p>
+        </details>
+        <div class="grid2 row"><div><label>Normalny BLE ms/paczka</label><input id="chunkDelay" type="number" min="0" max="120" step="1" value="28"></div><div><label>Szybki BLE ms/paczka</label><input id="fastChunkDelay" type="number" min="0" max="50" step="1" value="2"></div></div>
+        <h2 style="margin-top:12px">Odtwarzanie</h2>
+        <div class="grid3 row"><button id="btnManualPrev" disabled>← ręcznie</button><button id="btnManualCurrent" disabled>wyślij aktywną</button><button id="btnManualNext" disabled>ręcznie →</button></div>
+        <div class="grid2 row"><button id="btnPlayLoop" class="primary" disabled>Pętla</button><button id="btnPlayPingPong" class="primary" disabled>Tam i z powrotem</button></div>
+        <div class="status" id="sendStatus">Gotowe.</div>
+        <div class="log" id="log"></div>
+      </div>
+
+      <div id="projectTab" class="tabContent">
+        <h2>Zapis / wczytanie / eksport</h2>
+        <div class="grid2 row"><button id="btnSaveProject" class="ok">Zapisz .lightseq.json</button><button id="btnLoadProject">Wczytaj projekt</button></div>
+        <input id="projectInput" class="fileInput" type="file" accept=".json,.lightseq,application/json">
+
+        <details class="row" open><summary class="hint">Import SVG do planszy</summary>
+          <div class="grid2 row" style="margin-top:10px">
+            <button id="btnImportSvg" class="primary">Wczytaj SVG</button>
+            <select id="svgTarget"><option value="current" selected>do aktywnej planszy</option><option value="new">jako nowa plansza</option></select>
+          </div>
+          <input id="svgInput" class="fileInput" type="file" accept=".svg,image/svg+xml">
+          <div class="grid2 row">
+            <div><label>Próbkowanie krzywych, px</label><input id="svgStep" type="number" min="2" max="80" step="1" value="14"></div>
+            <label class="check"><input id="svgUseColors" type="checkbox"> próbuj czytać kolor SVG</label>
+          </div>
+          <p class="hint">Obsługa: path, line, polyline, polygon, rect, circle, ellipse. Importowane są kontury/ścieżki; gradienty, cienie, maski i tekst SVG najlepiej wcześniej zamienić w Inkscape na ścieżki.</p>
+        </details>
+
+        <details class="row"><summary class="hint">Import ILD jako kolejne plansze</summary>
+          <div class="grid2 row" style="margin-top:10px">
+            <button id="btnImportIlda" class="primary">Wczytaj .ILD</button>
+            <select id="ildImportMode"><option value="insert" selected>wstaw po aktywnej planszy</option><option value="replace">zastąp cały projekt</option></select>
+          </div>
+          <input id="ildInput" class="fileInput" type="file" accept=".ild,.ilda,application/octet-stream">
+          <div class="grid2 row">
+            <label class="check"><input id="ildUseColors" type="checkbox" checked> czytaj kolory true color</label>
+            <label class="check"><input id="ildCenterScale" type="checkbox"> dopasuj do pola lasera</label>
+          </div>
+          <p class="hint">Import rozpoznaje standardowe ramki ILDA 0/1/4/5. Każda ramka pliku trafia jako osobna plansza. Czas planszy zostaje ustawiony wg bieżącego pola „Czas planszy”.</p>
+        </details>
+
+        <div class="grid2 row"><button id="btnExportIlda">Eksportuj .ILD</button><button id="btnExportIldaSeparate">ILD: plansza aktywna</button></div>
+        <div class="row"><button id="btnExportIldaFiles">ILD: osobny plik dla każdej planszy</button></div>
+        <div class="grid2 row"><label class="check"><input id="ildaFormat5" type="checkbox"> ILDA format 5 / 2D true color</label><label class="check"><input id="ildaBlankBetween" type="checkbox" checked> blanking między ścieżkami</label></div>
+        <div class="status" id="projectStatus">Eksport ILD zapisuje sekwencję jako wiele ramek. Jeżeli podglądarka nakłada slajdy, użyj „ILD: osobny plik dla każdej planszy”. W eksporcie używane są aktualne ustawienia obiektów i limit punktów.</div>
+        <p class="hint">Format roboczy pozostaje JSON, bo zachowuje obiekty, kolejność, czasy oraz ustawienie odbicia X/Y. ILD nie zapisuje czasu klatek w taki sam sposób jak nasz projekt.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(()=>{
+'use strict';
+const UUIDS={serviceA:'0000ff00-0000-1000-8000-00805f9b34fb',txA:'0000ff02-0000-1000-8000-00805f9b34fb',rxA:'0000ff01-0000-1000-8000-00805f9b34fb',serviceB:'0000ffe0-0000-1000-8000-00805f9b34fb',txB:'0000ffe1-0000-1000-8000-00805f9b34fb',rxB:'0000ffe1-0000-1000-8000-00805f9b34fb'};
+const $=id=>document.getElementById(id); const canvas=$('draw'); const ctx=canvas.getContext('2d');
+const els=['blePill','framePill','bleStatus','drawStatus','frameStatus','sendStatus','projectStatus','frames','objects','log','btnConnect','btnDisconnect','btnClearLaser','btnTest','btnSendCurrent','btnPlayPhone','btnAbort','btnBleProbe','btnManualPrev','btnManualCurrent','btnManualNext','btnPlayLoop','btnPlayPingPong'].reduce((o,id)=>(o[id]=$(id),o),{});
+const state={device:null,server:null,service:null,tx:null,rx:null,frames:[],active:0,tool:'select',drawing:false,start:null,last:null,draft:null,selected:null,sending:false,abort:false,lastWriteMode:'writeValue',fastFallbackWarned:false,dragMode:null,manualIndex:0};
+function makeFrame(name,type='draw'){return{name,duration:.8,type,pointLimit:300,objects:[]}} state.frames.push(makeFrame('Plansza 001'));
+function isTextFrame(fr){return fr&&fr.type==='text'}
+function activePointLimit(fr=currentFrame()){return clamp(Number(fr.pointLimit ?? $('framePointLimit')?.value ?? $('maxPoints')?.value ?? 300)||300,10,800)}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms)); const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)); const dist2=(a,b)=>{let dx=a.x-b.x,dy=a.y-b.y;return dx*dx+dy*dy}; const uid=()=>Math.random().toString(36).slice(2,9);
+function log(...args){const line=args.map(a=>typeof a==='string'?a:JSON.stringify(a)).join(' '); els.log.textContent+=`[${new Date().toLocaleTimeString()}] ${line}\n`; els.log.scrollTop=els.log.scrollHeight}
+function currentFrame(){return state.frames[state.active]} function currentColor(){return Number($('drawColor').value)||7} function setStatus(el,txt){el.textContent=txt}
+function colorCss(c,a=1){return{0:`rgba(120,120,120,${a})`,1:`rgba(255,45,45,${a})`,2:`rgba(0,210,75,${a})`,3:`rgba(45,105,255,${a})`,4:`rgba(230,180,0,${a})`,5:`rgba(0,190,210,${a})`,6:`rgba(220,45,220,${a})`,7:`rgba(10,10,10,${a})`}[c]||`rgba(10,10,10,${a})`}
+function colorToRgb(c){return{1:[255,0,0],2:[0,255,0],3:[0,0,255],4:[255,255,0],5:[0,255,255],6:[255,0,255],7:[255,255,255]}[c]||[255,255,255]}
+function pointerToLaser(ev){const r=canvas.getBoundingClientRect();let x=((ev.clientX-r.left)/r.width-.5)*760,y=(.5-(ev.clientY-r.top)/r.height)*760;if($('snap').checked){x=Math.round(x/20)*20;y=Math.round(y/20)*20}return{x:clamp(x,-380,380),y:clamp(y,-380,380)}}
+function laserToCanvas(p){return{x:(p.x/760+.5)*canvas.width,y:(.5-p.y/760)*canvas.height}}
+function currentDrawOpt(){return{simplify:Number($('simplify')?.value)||0,smooth:Number($('smoothPasses')?.value)||0,limit:0}}
+function defaultObjOpt(){return{simplify:Number($('selectedSimplify')?.value)||0,smooth:Number($('selectedSmooth')?.value)||0,limit:Number($('selectedPathLimit')?.value)||0,spacing:Number($('selectedSpacing')?.value)||0,dwell:Number($('selectedDwell')?.value)||0}}
+function makeObject(kind,opts={}){return{ id:uid(), kind, name:opts.name||kind, color:opts.color??currentColor(), closed:!!opts.closed, points:opts.points||[], children:opts.children||null, opt:opts.opt||defaultObjOpt() }}
+function expandObject(obj){if(!obj)return[]; if(obj.children)return obj.children.map(ch=>({color:ch.color??obj.color,closed:!!ch.closed,points:ch.points||[],parent:obj,opt:obj.opt||{}})); return[{color:obj.color||7,closed:!!obj.closed,points:obj.points||[],parent:obj,opt:obj.opt||{}}]}
+function allFramePaths(fr=currentFrame()){return fr.objects.flatMap(expandObject).filter(p=>p.points&&p.points.length>=2)}
+function translateObject(obj,dx,dy){for(const p of expandObject(obj))for(const q of p.points){q.x=clamp(q.x+dx,-420,420);q.y=clamp(q.y+dy,-420,420)}}
+function scaleObject(obj,sx=1,sy=sx,cx=null,cy=null){const b=bboxObject(obj); if(!obj||!b)return; if(cx===null)cx=(b.minX+b.maxX)/2; if(cy===null)cy=(b.minY+b.maxY)/2; for(const p of expandObject(obj))for(const q of p.points){q.x=clamp(cx+(q.x-cx)*sx,-420,420); q.y=clamp(cy+(q.y-cy)*sy,-420,420)}}
+function fitObjectToField(obj,margin=42){const b=bboxObject(obj); if(!b)return; const w=Math.max(1,b.maxX-b.minX),h=Math.max(1,b.maxY-b.minY); const target=840-margin*2; const s=Math.min(target/w,target/h,1.0); if(s<1)scaleObject(obj,s,s); centerObject(obj)}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function bboxObject(obj){let xs=[],ys=[]; for(const p of expandObject(obj))for(const q of p.points){xs.push(q.x);ys.push(q.y)} if(!xs.length)return null; return{minX:Math.min(...xs),maxX:Math.max(...xs),minY:Math.min(...ys),maxY:Math.max(...ys)}}
+function centerObject(obj){const b=bboxObject(obj); if(!b)return; translateObject(obj,-(b.minX+b.maxX)/2,-(b.minY+b.maxY)/2)}
+function drawPath(path,alpha=1,dashed=false){const pts=path.points||[]; if(!pts.length)return; ctx.save(); ctx.lineWidth=2.2; ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=colorCss(path.color||7,alpha); if(dashed)ctx.setLineDash([8,8]); ctx.beginPath(); let p0=laserToCanvas(pts[0]); ctx.moveTo(p0.x,p0.y); for(let i=1;i<pts.length;i++){let p=laserToCanvas(pts[i]);ctx.lineTo(p.x,p.y)} if(path.closed)ctx.closePath(); ctx.stroke(); ctx.restore()}
+function drawGrid(){ctx.save();ctx.strokeStyle='rgba(0,0,0,.07)';ctx.lineWidth=1;for(let i=1;i<8;i++){let v=i*canvas.width/8;ctx.beginPath();ctx.moveTo(v,0);ctx.lineTo(v,canvas.height);ctx.stroke();ctx.beginPath();ctx.moveTo(0,v);ctx.lineTo(canvas.width,v);ctx.stroke()}ctx.strokeStyle='rgba(0,0,0,.23)';ctx.beginPath();ctx.moveTo(canvas.width/2,0);ctx.lineTo(canvas.width/2,canvas.height);ctx.stroke();ctx.beginPath();ctx.moveTo(0,canvas.height/2);ctx.lineTo(canvas.width,canvas.height/2);ctx.stroke();ctx.restore()}
+function drawSelection(){const obj=currentFrame().objects.find(o=>o.id===state.selected); const b=bboxObject(obj); if(!b)return; const a=laserToCanvas({x:b.minX,y:b.maxY}), c=laserToCanvas({x:b.maxX,y:b.minY}); ctx.save();ctx.strokeStyle='rgba(0,120,255,.95)';ctx.lineWidth=2;ctx.setLineDash([7,5]);ctx.strokeRect(a.x,a.y,c.x-a.x,c.y-a.y);ctx.restore()}
+function drawLaserPointPreview(fr=currentFrame()){
+  if(!$('laserPreview')?.checked&&$('mobilePreviewMode')?.value!=='laserOnly')return;
+  const pts=generateLaserPoints(fr);
+  if(!pts.length)return;
+  ctx.save();
+  ctx.lineCap='round'; ctx.lineJoin='round';
+  // v12: podgląd punktów jest celowo wyraźny. To nie jest ozdobna nakładka,
+  // tylko pokaz tego, co realnie idzie do lasera po optymalizacji.
+  for(let i=1;i<pts.length;i++){
+    const a=pts[i-1],b=pts[i];
+    const ca=laserToCanvas(a), cb=laserToCanvas(b);
+    if(a.color===0||b.color===0){ctx.lineWidth=2.1;ctx.strokeStyle='rgba(255,45,45,.82)';ctx.setLineDash([9,7]);}
+    else{ctx.lineWidth=3.2;ctx.strokeStyle='rgba(0,92,255,.96)';ctx.setLineDash([]);}
+    ctx.beginPath();ctx.moveTo(ca.x,ca.y);ctx.lineTo(cb.x,cb.y);ctx.stroke();
+  }
+  if($('laserPreviewPoints')?.checked){ctx.setLineDash([]);ctx.fillStyle='rgba(0,0,0,.92)';for(const p of pts){if(p.color!==0){const c=laserToCanvas(p);ctx.beginPath();ctx.arc(c.x,c.y,3.3,0,Math.PI*2);ctx.fill();}}}
+  ctx.restore();
+}
+
+function render(){
+  const previewMode=$('mobilePreviewMode')?.value||'points';
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+  if($('grid').checked)drawGrid();
+  if(previewMode!=='laserOnly'){
+    if($('onion').checked&&state.active>0)for(const p of allFramePaths(state.frames[state.active-1]))drawPath({...p,color:0},.18,true);
+    for(const obj of currentFrame().objects){for(const p of expandObject(obj))drawPath(p,obj.id===state.selected?1:.45,false)}
+    if(state.draft)for(const p of expandObject(state.draft))drawPath(p,.72,true);
+  }
+  if(previewMode!=='clean')drawLaserPointPreview(currentFrame());
+  if(previewMode!=='laserOnly')drawSelection();
+  const pts=generateLaserPoints(currentFrame()); const sel=currentFrame().objects.find(o=>o.id===state.selected);
+  setStatus(els.drawStatus,`Narzędzie: ${state.tool}. Obiekty: ${currentFrame().objects.length}. Punkty laserowe: ${pts.length}.`+(sel?`\nZaznaczone: ${sel.name||sel.kind}`:'')); updateFrameStatus(); renderObjects(); updateButtons()
+}
+function updateFrameStatus(){const fr=currentFrame(); const pts=generateLaserPoints(fr).length; $('frameDuration').value=fr.duration; els.framePill.textContent=`${state.active+1}/${state.frames.length}`; setStatus(els.frameStatus,`Plansza ${state.active+1}/${state.frames.length}: ${fr.name}
+Obiekty: ${fr.objects.length}; czas: ${fr.duration}s; punkty: ${pts} (~${(pts/800).toFixed(2)}s przy 800 pkt/s)`)}
+function renderObjects(){const box=$('objects'); if(!box)return; box.innerHTML=''; currentFrame().objects.forEach((o,i)=>{const row=document.createElement('div'); row.className='objectRow'+(o.id===state.selected?' active':''); const label=document.createElement('div'); label.textContent=`${i+1}. ${o.name||o.kind} · ${expandObject(o).length} śc.`; const btn=document.createElement('button'); btn.className='tiny'; btn.textContent='zazn.'; btn.onclick=e=>{e.stopPropagation();state.selected=o.id;setTool('select');render()}; row.onclick=()=>{state.selected=o.id;setTool('select');render()}; row.append(label,btn); box.appendChild(row)}); updateObjectProps()}
+function selectedObject(){return currentFrame().objects.find(o=>o.id===state.selected)||null}
+function updateObjectProps(){const box=$('objectProps'); if(!box)return; const o=selectedObject(); box.classList.toggle('disabled',!o); const sc=$('selectedColor'); if(sc&&o)sc.value=String(o.color||7); if(o){o.opt=o.opt||defaultObjOpt(); if($('selectedSimplify'))$('selectedSimplify').value=String(o.opt.simplify??0); if($('selectedSmooth'))$('selectedSmooth').value=String(o.opt.smooth??0); if($('selectedPathLimit'))$('selectedPathLimit').value=String(o.opt.limit??0); if($('selectedSpacing'))$('selectedSpacing').value=String(o.opt.spacing??0); if($('selectedDwell'))$('selectedDwell').value=String(o.opt.dwell??0);} updateSelectedStats()}
+function setObjectColor(obj,c){if(!obj)return; obj.color=c; if(obj.children)for(const ch of obj.children)ch.color=c;}
+function mutatePaths(obj,fn){if(!obj)return; if(obj.children){for(const ch of obj.children){if(Array.isArray(ch.points))ch.points=fn(ch.points,!!ch.closed)}}else if(Array.isArray(obj.points)){obj.points=fn(obj.points,!!obj.closed)}}
+function optimizeObject(obj,eps=null,smooth=null,limit=null){if(!obj)return; const opt={simplify:eps??(Number($('selectedSimplify')?.value)||0),smooth:smooth??(Number($('selectedSmooth')?.value)||0),limit:limit??(Number($('selectedPathLimit')?.value)||0),spacing:Number($('selectedSpacing')?.value)||0,dwell:Number($('selectedDwell')?.value)||0}; mutatePaths(obj,(points,closed)=>processPathWithOpt(points,closed,opt)); obj.opt={simplify:0,smooth:0,limit:0,spacing:0,dwell:0};}
+function optimizeFrame(fr){for(const o of fr.objects)optimizeObject(o)}
+function selectedInfo(){const o=selectedObject(); if(!o)return 'Brak zaznaczenia.'; let pts=expandObject(o).reduce((a,p)=>a+(p.points?.length||0),0); return `${o.name||o.kind}: ${expandObject(o).length} ścieżek, ${pts} pkt źródłowych`;}
+function densifyPath(path,spacing,closed=false){
+  spacing=Number(spacing)||0; if(spacing<=0||path.length<2)return path.slice();
+  const src=path.slice(); if(closed&&src.length>2&&dist2(src[0],src[src.length-1])>4)src.push({...src[0]});
+  const out=[src[0]];
+  for(let i=1;i<src.length;i++){const a=src[i-1],b=src[i]; const len=Math.sqrt(dist2(a,b)); if(len>spacing){const n=Math.floor(len/spacing); for(let k=1;k<=n;k++){const t=Math.min(1,(k*spacing)/len); out.push({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t});}} out.push(b);}
+  return removeNearDuplicates(out,.25);
+}
+function addDwellPoints(path,dwell=0,closed=false){
+  dwell=Math.max(0,Math.min(8,Math.round(Number(dwell)||0))); if(dwell<=0||path.length<2)return path.slice();
+  const out=[]; const pushRepeat=p=>{for(let k=0;k<dwell;k++)out.push({...p});};
+  for(let i=0;i<path.length;i++){const p=path[i]; out.push(p);
+    const isEnd=!closed&&(i===0||i===path.length-1);
+    let sharp=false;
+    if(i>0&&i<path.length-1){const a=path[i-1],b=path[i],c=path[i+1]; const v1={x:b.x-a.x,y:b.y-a.y},v2={x:c.x-b.x,y:c.y-b.y}; const l1=Math.hypot(v1.x,v1.y),l2=Math.hypot(v2.x,v2.y); if(l1>0&&l2>0){const cos=(v1.x*v2.x+v1.y*v2.y)/(l1*l2); sharp=cos<0.65;}}
+    if(isEnd||sharp)pushRepeat(p);
+  }
+  return out;
+}
+function processPathWithOpt(points,closed,opt={}){let pts=removeNearDuplicates(points||[],.5); const eps=Number(opt.simplify)||0; const sm=Number(opt.smooth)||0; const lim=Number(opt.limit)||0; const spacing=Number(opt.spacing)||0; const dwell=Number(opt.dwell)||0; if(eps>0)pts=simplifyRDP(pts,eps); for(let i=0;i<sm;i++)pts=chaikin(pts,closed); pts=removeNearDuplicates(pts,.5); if(spacing>0)pts=densifyPath(pts,spacing,closed); if(lim>2&&pts.length>lim)pts=resamplePath(pts,lim); if(closed&&pts.length>2&&dist2(pts[0],pts[pts.length-1])>4)pts.push({...pts[0]}); pts=addDwellPoints(pts,dwell,closed); return pts;}
+function selectedProcessedPointCount(o=selectedObject()){if(!o)return 0; return expandObject(o).reduce((a,p)=>a+processPathWithOpt(p.points,!!p.closed,p.opt||o.opt||{}).length,0)}
+function updateSelectedStats(){const el=$('selectedStats'); if(!el)return; const o=selectedObject(); const total=generateLaserPoints(currentFrame()).length; const est=(total/800).toFixed(2); if(!o){el.textContent=`Brak zaznaczenia. Cała plansza do lasera: ${total} pkt (~${est}s przy 800 pkt/s).`;return} const raw=expandObject(o).reduce((a,p)=>a+(p.points?.length||0),0); const proc=selectedProcessedPointCount(o); el.textContent=`${o.name||o.kind}: źródło ${raw} pkt → po ustawieniach ${proc} pkt. Cała plansza do lasera: ${total} pkt (~${est}s przy 800 pkt/s).`; }
+function renderFrames(){els.frames.innerHTML=''; state.frames.forEach((fr,i)=>{const div=document.createElement('div'); div.className='frame'+(i===state.active?' active':''); const c=document.createElement('canvas'); c.width=160;c.height=110; const cc=c.getContext('2d'); cc.fillStyle='#fff';cc.fillRect(0,0,c.width,c.height); cc.strokeStyle='rgba(0,0,0,.08)'; cc.beginPath();cc.moveTo(c.width/2,0);cc.lineTo(c.width/2,c.height);cc.stroke();cc.beginPath();cc.moveTo(0,c.height/2);cc.lineTo(c.width,c.height/2);cc.stroke(); for(const p of allFramePaths(fr))drawMiniPath(cc,c,p); const s1=document.createElement('small');s1.textContent=`${i+1}. ${fr.name}`; const s2=document.createElement('small');const fp=generateLaserPoints(fr).length;s2.textContent=`${fr.objects.length} ob. | ${fr.duration}s | ${fp}/${activePointLimit(fr)} pkt ≈ ${(fp/800).toFixed(2)}s`; div.append(c,s1,s2); div.onclick=()=>{state.active=i;state.selected=null;state.draft=null;render();renderFrames()}; els.frames.appendChild(div)})}
+function drawMiniPath(cc,c,path){const pts=path.points||[]; if(!pts.length)return; const conv=p=>({x:(p.x/760+.5)*c.width,y:(.5-p.y/760)*c.height}); cc.save();cc.strokeStyle=colorCss(path.color||7,.95);cc.lineWidth=1.6;cc.lineCap='round';cc.lineJoin='round';cc.beginPath();let p0=conv(pts[0]);cc.moveTo(p0.x,p0.y);for(let i=1;i<pts.length;i++){let p=conv(pts[i]);cc.lineTo(p.x,p.y)}if(path.closed)cc.closePath();cc.stroke();cc.restore()}
+function setTool(t){state.tool=t;document.querySelectorAll('#toolDock [data-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tool===t));render()}
+document.querySelectorAll('#toolDock [data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool)); document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tabContent').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))});
+function addObject(obj){currentFrame().objects.push(obj); state.selected=obj.id; state.draft=null; render();renderFrames()}
+function makeShape(tool,a,b,color){if(tool==='line')return makeObject('line',{name:'linia',color,points:[a,b]}); if(tool==='rect')return makeObject('rect',{name:'prostokąt',color,closed:true,points:[{x:a.x,y:a.y},{x:b.x,y:a.y},{x:b.x,y:b.y},{x:a.x,y:b.y},{x:a.x,y:a.y}]}); if(tool==='ellipse'){const cx=(a.x+b.x)/2,cy=(a.y+b.y)/2,rx=Math.abs(b.x-a.x)/2,ry=Math.abs(b.y-a.y)/2,pts=[];for(let i=0;i<=96;i++){const t=i/96*Math.PI*2;pts.push({x:cx+Math.cos(t)*rx,y:cy+Math.sin(t)*ry})}return makeObject('ellipse',{name:'elipsa',color,closed:true,points:pts})}return makeObject(tool,{color,points:[a,b]})}
+function addTextAt(x=0,y=0){const text=$('textInput').value||'TEXT'; const size=clamp(Number($('textSize').value)||80,20,240); const obj=textToObject(text,x,y,size,currentColor()); addObject(obj)} $('btnAddText').onclick=()=>addTextAt(0,0); function newTextFrame(){const text=$('textSlideText')?.value||'TEST'; const size=clamp(Number($('textSlideSize')?.value)||110,30,240); const fr=makeFrame(`Plansza tekst ${String(state.frames.length+1).padStart(3,'0')}`); fr.objects=[textToObject(text,0,0,size,currentColor())]; fr.pointLimit=activePointLimit(); state.frames.splice(state.active+1,0,fr); state.active++; state.selected=null; render(); renderFrames();} if($('btnNewTextFrame'))$('btnNewTextFrame').onclick=newTextFrame; $('btnApplySelectedColor').onclick=()=>{const o=selectedObject(); if(!o)return alert('Najpierw zaznacz obiekt.'); setObjectColor(o,Number($('selectedColor').value)||7); render();renderFrames()}; $('btnOptimizeSelected').onclick=()=>{const o=selectedObject(); if(!o)return alert('Najpierw zaznacz obiekt.'); const before=expandObject(o).reduce((a,p)=>a+(p.points?.length||0),0); optimizeObject(o); const after=expandObject(o).reduce((a,p)=>a+(p.points?.length||0),0); render();renderFrames(); setStatus(els.drawStatus,`Wypalono optymalizację obiektu: ${before} → ${after} pkt źródłowych.`)}; $('btnSimplifyFrame').onclick=()=>{optimizeFrame(currentFrame()); render();renderFrames(); setStatus(els.drawStatus,'Wypalono optymalizację bieżącej planszy.')}; $('btnSimplifyAll').onclick=()=>{state.frames.forEach(optimizeFrame); render();renderFrames(); setStatus(els.drawStatus,'Wypalono optymalizację wszystkich klatek.')};
+function eraseAt(p){const hit=hitObject(p,22); if(hit){currentFrame().objects=currentFrame().objects.filter(o=>o.id!==hit.id); if(state.selected===hit.id)state.selected=null; render();renderFrames(); return true} return false}
+function hitObject(p,thr=26){let best=null,bd=Infinity; for(let i=currentFrame().objects.length-1;i>=0;i--){const o=currentFrame().objects[i]; const d=objectDistance(o,p); if(d<bd){bd=d;best=o}} return bd<=thr?best:null}
+function objectDistance(o,p){let bd=Infinity; for(const path of expandObject(o)){const pts=path.points||[]; for(let i=1;i<pts.length;i++)bd=Math.min(bd,Math.sqrt(pointSegDist2(p,pts[i-1],pts[i]))); if(pts.length===1)bd=Math.min(bd,Math.sqrt(dist2(p,pts[0]))) } return bd}
+canvas.addEventListener('pointerdown',ev=>{ev.preventDefault();canvas.setPointerCapture(ev.pointerId); const p=pointerToLaser(ev); state.start=p; state.last=p; state.drawing=true; state.dragMode=null; if(state.tool==='select'){const hit=hitObject(p,28); state.selected=hit?hit.id:null; if(hit)state.dragMode='move'; render(); return} if(state.tool==='eraser'){eraseAt(p); return} if(state.tool==='text'){addTextAt(p.x,p.y); state.drawing=false; return} if(state.tool==='pen')state.draft=makeObject('pen',{name:'pióro',color:currentColor(),points:[p]}); else state.draft=makeShape(state.tool,p,p,currentColor()); render()});
+canvas.addEventListener('pointermove',ev=>{if(!state.drawing)return; ev.preventDefault(); const p=pointerToLaser(ev); if(state.tool==='select'&&state.dragMode==='move'&&state.selected){const obj=currentFrame().objects.find(o=>o.id===state.selected); if(obj){translateObject(obj,p.x-state.last.x,p.y-state.last.y); state.last=p; render();renderFrames()} return} if(state.tool==='eraser'){eraseAt(p); return} if(!state.draft)return; if(state.tool==='pen'){const pts=state.draft.points; if(!pts.length||dist2(pts[pts.length-1],p)>9)pts.push(p)} else state.draft=makeShape(state.tool,state.start,p,currentColor()); render()});
+function finishPointer(ev){if(!state.drawing)return; ev.preventDefault(); state.drawing=false; if(state.tool==='select'||state.tool==='eraser'){state.dragMode=null;return} let obj=state.draft; state.draft=null; if(!obj||!expandObject(obj).some(p=>p.points.length>=2)){render();return} if(obj.kind==='pen')obj.points=processFreehand(obj.points); addObject(obj)} canvas.addEventListener('pointerup',finishPointer); canvas.addEventListener('pointercancel',finishPointer);
+function removeNearDuplicates(path,eps){if(path.length<2)return path.slice();const out=[path[0]],e2=eps*eps;for(let i=1;i<path.length;i++)if(dist2(path[i],out[out.length-1])>e2)out.push(path[i]);return out} function pointSegDist2(p,a,b){const vx=b.x-a.x,vy=b.y-a.y,wx=p.x-a.x,wy=p.y-a.y,c1=vx*wx+vy*wy;if(c1<=0)return dist2(p,a);const c2=vx*vx+vy*vy;if(c2<=c1)return dist2(p,b);const t=c1/c2;return dist2(p,{x:a.x+t*vx,y:a.y+t*vy})}
+function simplifyRDP(points,eps){if(points.length<=2||eps<=0)return points.slice();const keep=new Uint8Array(points.length);keep[0]=keep[points.length-1]=1;const st=[[0,points.length-1]],e2=eps*eps;while(st.length){const[a,b]=st.pop();let md=-1,idx=-1;for(let i=a+1;i<b;i++){let d=pointSegDist2(points[i],points[a],points[b]);if(d>md){md=d;idx=i}}if(md>e2&&idx>-1){keep[idx]=1;st.push([a,idx],[idx,b])}}return points.filter((_,i)=>keep[i])}
+function chaikin(path,closed=false){if(path.length<3)return path.slice();const out=[];if(!closed)out.push(path[0]);const n=closed?path.length:path.length-1;for(let i=0;i<n;i++){const p=path[i],q=path[(i+1)%path.length];out.push({x:.75*p.x+.25*q.x,y:.75*p.y+.25*q.y});out.push({x:.25*p.x+.75*q.x,y:.25*p.y+.75*q.y})}if(!closed)out.push(path[path.length-1]);return out}
+function processFreehand(points){let pts=removeNearDuplicates(points,.35);const eps=Number($('simplify').value)||0;if(eps>0)pts=simplifyRDP(pts,eps);let passes=Number($('smoothPasses').value)||0;for(let i=0;i<passes;i++)pts=chaikin(pts,false);return removeNearDuplicates(pts,.35)} function pathLen(path){let len=0;for(let i=1;i<path.length;i++)len+=Math.sqrt(dist2(path[i],path[i-1]));return len} function resamplePath(path,maxPts){if(path.length<=maxPts)return path.slice();const len=pathLen(path);if(len<=0)return path.slice(0,maxPts);const step=len/Math.max(1,maxPts-1),out=[path[0]];let target=step,acc=0;for(let i=1;i<path.length&&out.length<maxPts-1;i++){const a=path[i-1],b=path[i];let seg=Math.sqrt(dist2(a,b));if(seg<=0)continue;while(acc+seg>=target&&out.length<maxPts-1){let t=(target-acc)/seg;out.push({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t});target+=step}acc+=seg}out.push(path[path.length-1]);return out}
+function routePaths(paths){
+  if(!$('routeOptimize')?.checked||paths.length<2)return paths;
+  const todo=paths.map(p=>({color:p.color,closed:p.closed,points:p.points.slice()}));
+  const out=[]; let current={x:0,y:0};
+  while(todo.length){let best=0,rev=false,bd=Infinity; for(let i=0;i<todo.length;i++){const pts=todo[i].points;if(!pts.length)continue; const d0=dist2(current,pts[0]); const d1=dist2(current,pts[pts.length-1]); if(d0<bd){bd=d0;best=i;rev=false} if(!todo[i].closed&&d1<bd){bd=d1;best=i;rev=true}}
+    let p=todo.splice(best,1)[0]; if(rev)p.points=p.points.slice().reverse(); out.push(p); current=p.points[p.points.length-1]||current; }
+  return out;
+}
+function applyOutputMirror(points){
+  const mx=!!$('mirrorX')?.checked, my=!!$('mirrorY')?.checked;
+  if(!mx&&!my)return points;
+  return points.map(p=>({ ...p, x: mx ? -p.x : p.x, y: my ? -p.y : p.y }));
+}
+function generateLaserPoints(fr){
+  let paths=allFramePaths(fr).map(p=>({color:p.color||7,closed:!!p.closed,points:processPathWithOpt(p.points,!!p.closed,p.opt||p.parent?.opt||{})})).filter(p=>p.points.length>=2);
+  const maxPoints=activePointLimit(fr);
+  if(!paths.length)return[];
+  paths=routePaths(paths);
+
+  // v9: maxPoints jest limitem, nie celem. W poprzednich wersjach każda plansza była
+  // automatycznie rozciągana do budżetu punktów, więc ustawienia optymalizacji mogły
+  // wydawać się niewidoczne. Teraz wysyłamy tyle punktów, ile wynika z obiektów,
+  // zagęszczenia i dociążenia; dopiero gdy jest ich za dużo, redukujemy.
+  let totalDataPoints=paths.reduce((a,p)=>a+p.points.length,0);
+  if(totalDataPoints + paths.length > maxPoints){
+    const available=Math.max(2,maxPoints-paths.length);
+    const lengths=paths.map(p=>Math.max(1,pathLen(p.points))), totalLen=lengths.reduce((a,b)=>a+b,0)||1;
+    paths=paths.map((p,i)=>{
+      const budget=clamp(Math.round(available*lengths[i]/totalLen),2,p.points.length);
+      return {...p, points:resamplePath(p.points,budget)};
+    });
+  }
+
+  const out=[];
+  for(const p of paths){
+    if(out.length>=maxPoints)break;
+    let pts=p.points.slice();
+    if(p.closed&&pts.length&&dist2(pts[0],pts[pts.length-1])>4)pts.push({...pts[0]});
+    if(!pts.length)continue;
+    const first=pts[0];
+    out.push({x:Math.round(first.x),y:Math.round(first.y),color:0,z:1});
+    for(const q of pts){
+      if(out.length>=maxPoints)break;
+      out.push({x:Math.round(q.x),y:Math.round(q.y),color:p.color,z:1});
+    }
+  }
+  return applyOutputMirror(out.slice(0,maxPoints));
+}
+
+// v5: czytelniejszy jednoliniowy font. To dalej nie są prawdziwe fonty systemowe:
+// przeglądarka nie daje łatwo obrysów liter bez dodatkowych bibliotek.
+// Domyślnie upraszczamy polskie znaki do bazowych liter, bo firmware lasera i tak
+// mocno interpretuje drobne akcenty.
+function stripPolish(s){
+  const map={'ą':'a','ć':'c','ę':'e','ł':'l','ń':'n','ó':'o','ś':'s','ż':'z','ź':'z','Ą':'A','Ć':'C','Ę':'E','Ł':'L','Ń':'N','Ó':'O','Ś':'S','Ż':'Z','Ź':'Z'};
+  return String(s).replace(/[ąćęłńóśżźĄĆĘŁŃÓŚŻŹ]/g,ch=>map[ch]||ch).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+}
+function charBaseAndMarks(ch){
+  const m={
+    'Ą':['A','ogonek'],'Ć':['C','acute'],'Ę':['E','ogonek'],'Ł':['L','slash'],'Ń':['N','acute'],'Ó':['O','acute'],'Ś':['S','acute'],'Ź':['Z','acute'],'Ż':['Z','dot'],
+    'ą':['A','ogonek'],'ć':['C','acute'],'ę':['E','ogonek'],'ł':['L','slash'],'ń':['N','acute'],'ó':['O','acute'],'ś':['S','acute'],'ź':['Z','acute'],'ż':['Z','dot']
+  };
+  if(m[ch])return m[ch];
+  return [String(ch).toUpperCase(),null];
+}
+function gLine(...pts){return pts.map(([x,y])=>[x,y])}
+function glyphWidth(ch){if(ch===' ')return .42;if(ch==='I'||ch==='1'||ch==='!'||ch==='.')return .36;if(ch==='M'||ch==='W')return .98;return .78}
+function glyphPaths(ch){
+  ch=String(ch).toUpperCase();
+  const O=[gLine([.18,.08],[.05,.23],[.05,.77],[.18,.92],[.58,.92],[.72,.77],[.72,.23],[.58,.08],[.18,.08])];
+  const map={
+    'A':[gLine([.02,0],[.38,1],[.74,0]),gLine([.18,.42],[.58,.42])],
+    'B':[gLine([.06,0],[.06,1]),gLine([.06,1],[.52,1],[.70,.86],[.70,.62],[.52,.50],[.06,.50]),gLine([.06,.50],[.56,.50],[.76,.34],[.76,.12],[.56,0],[.06,0])],
+    'C':[gLine([.72,.86],[.58,1],[.18,1],[.04,.78],[.04,.22],[.18,0],[.58,0],[.72,.14])],
+    'D':[gLine([.06,0],[.06,1]),gLine([.06,1],[.50,1],[.74,.76],[.74,.24],[.50,0],[.06,0])],
+    'E':[gLine([.70,1],[.06,1],[.06,0],[.70,0]),gLine([.06,.50],[.58,.50])],
+    'F':[gLine([.06,0],[.06,1],[.70,1]),gLine([.06,.50],[.58,.50])],
+    'G':[gLine([.72,.84],[.58,1],[.18,1],[.04,.78],[.04,.22],[.18,0],[.60,0],[.74,.18],[.74,.46],[.44,.46])],
+    'H':[gLine([.06,0],[.06,1]),gLine([.72,0],[.72,1]),gLine([.06,.50],[.72,.50])],
+    'I':[gLine([.04,1],[.32,1]),gLine([.18,1],[.18,0]),gLine([.04,0],[.32,0])],
+    'J':[gLine([.68,1],[.68,.18],[.54,0],[.20,0],[.06,.18])],
+    'K':[gLine([.06,0],[.06,1]),gLine([.72,1],[.06,.50],[.72,0])],
+    'L':[gLine([.06,1],[.06,0],[.70,0])],
+    'M':[gLine([.05,0],[.05,1],[.48,.42],[.91,1],[.91,0])],
+    'N':[gLine([.06,0],[.06,1],[.72,0],[.72,1])],
+    'O':O,
+    'P':[gLine([.06,0],[.06,1]),gLine([.06,1],[.54,1],[.72,.82],[.72,.62],[.54,.50],[.06,.50])],
+    'Q':[...O,gLine([.50,.20],[.78,-.05])],
+    'R':[gLine([.06,0],[.06,1]),gLine([.06,1],[.54,1],[.72,.82],[.72,.62],[.54,.50],[.06,.50]),gLine([.42,.50],[.76,0])],
+    'S':[gLine([.72,.86],[.58,1],[.18,1],[.04,.84],[.04,.62],[.18,.50],[.58,.50],[.74,.36],[.74,.14],[.58,0],[.18,0],[.04,.14])],
+    'T':[gLine([.02,1],[.74,1]),gLine([.38,1],[.38,0])],
+    'U':[gLine([.06,1],[.06,.22],[.22,0],[.56,0],[.72,.22],[.72,1])],
+    'V':[gLine([.02,1],[.38,0],[.74,1])],
+    'W':[gLine([.02,1],[.20,0],[.49,.50],[.78,0],[.96,1])],
+    'X':[gLine([.04,1],[.74,0]),gLine([.04,0],[.74,1])],
+    'Y':[gLine([.02,1],[.38,.52],[.74,1]),gLine([.38,.52],[.38,0])],
+    'Z':[gLine([.04,1],[.74,1],[.04,0],[.74,0])],
+    '0':O,
+    '1':[gLine([.05,.76],[.22,1],[.22,0]),gLine([.05,0],[.36,0])],
+    '2':[gLine([.05,.82],[.20,1],[.58,1],[.74,.82],[.74,.62],[.05,0],[.76,0])],
+    '3':[gLine([.06,1],[.68,1],[.42,.55],[.70,.55],[.76,.20],[.60,0],[.16,0],[.04,.14])],
+    '4':[gLine([.66,0],[.66,1]),gLine([.06,.42],[.76,.42]),gLine([.06,.42],[.58,1])],
+    '5':[gLine([.74,1],[.10,1],[.06,.55],[.56,.55],[.74,.38],[.74,.16],[.58,0],[.16,0],[.04,.14])],
+    '6':[gLine([.70,.84],[.58,1],[.22,1],[.06,.78],[.06,.18],[.22,0],[.58,0],[.74,.18],[.74,.38],[.58,.55],[.06,.55])],
+    '7':[gLine([.04,1],[.76,1],[.28,0])],
+    '8':[gLine([.20,.50],[.08,.64],[.08,.86],[.22,1],[.58,1],[.72,.86],[.72,.64],[.58,.50],[.20,.50],[.06,.34],[.06,.14],[.22,0],[.58,0],[.74,.14],[.74,.34],[.58,.50])],
+    '9':[gLine([.72,.45],[.22,.45],[.06,.62],[.06,.82],[.22,1],[.58,1],[.74,.82],[.74,.18],[.58,0],[.22,0],[.08,.14])],
+    '-':[gLine([.12,.50],[.66,.50])], '_':[gLine([.05,-.06],[.74,-.06])], '.':[gLine([.18,0],[.18,.02])], ',':[gLine([.24,.04],[.12,-.18])], ':':[gLine([.18,.72],[.18,.74]),gLine([.18,.18],[.18,.20])],
+    '/':[gLine([.02,-.04],[.76,1.04])], '+':[gLine([.10,.50],[.68,.50]),gLine([.39,.22],[.39,.78])], '?':[gLine([.05,.82],[.20,1],[.56,1],[.72,.82],[.72,.62],[.38,.42],[.38,.25]),gLine([.38,.05],[.38,.07])],
+    '!':[gLine([.18,1],[.18,.24]),gLine([.18,.04],[.18,.06])]
+  };
+  return map[ch]||map['?'];
+}
+function markPaths(mark){
+  if(mark==='acute')return [gLine([.40,1.12],[.65,1.32])];
+  if(mark==='dot')return [gLine([.50,1.19],[.52,1.19])];
+  if(mark==='slash')return [gLine([.10,.18],[.72,.82])];
+  if(mark==='ogonek')return [gLine([.46,-.03],[.58,-.16],[.43,-.27])];
+  return [];
+}
+function prepareTextForLaser(text){
+  let t=String(text||'TEXT');
+  if($('textAscii')?.checked)t=stripPolish(t);
+  if($('textUpper')?.checked)t=t.toUpperCase();
+  return t;
+}
+function textToObject(text,cx,cy,size,color){
+  text=prepareTextForLaser(text);
+  const lines=String(text).replace(/\r/g,'').split('\n');
+  const children=[]; const lineH=size*1.20; const spacing=size*.12;
+  const lineWidth=line=>Array.from(line).reduce((sum,ch,i)=>sum+glyphWidth(ch)*size+(i?spacing:0),0);
+  for(let li=0;li<lines.length;li++){
+    const line=lines[li]; let x=cx-lineWidth(line)/2;
+    const yBase=cy+((lines.length-1)/2-li)*lineH-size/2;
+    for(const raw of Array.from(line)){
+      const [base,mark]=charBaseAndMarks(raw); const cw=glyphWidth(base); const w=cw*size;
+      if(base===' '){x+=w+spacing;continue}
+      for(const seg of glyphPaths(base))children.push({color,closed:false,points:seg.map(([px,py])=>({x:x+px*w,y:yBase+py*size}))});
+      if(!$('textAscii')?.checked)for(const seg of markPaths(mark))children.push({color,closed:false,points:seg.map(([px,py])=>({x:x+px*w,y:yBase+py*size}))});
+      x+=w+spacing;
+    }
+  }
+  return makeObject('text',{name:'tekst: '+String(text).replace(/\s+/g,' ').slice(0,18),color,children});
+}
+function updateButtons(){const connected=!!state.tx, has=state.frames.length>0; els.btnConnect.disabled=connected; els.btnDisconnect.disabled=!connected; els.btnClearLaser.disabled=!connected; els.btnTest.disabled=!connected; els.btnSendCurrent.disabled=!connected||!has||state.sending; els.btnPlayPhone.disabled=!connected||!has||state.sending; els.btnAbort.disabled=!state.sending; els.btnBleProbe.disabled=!connected; if(els.btnManualPrev)els.btnManualPrev.disabled=!connected||!has||state.sending; if(els.btnManualCurrent)els.btnManualCurrent.disabled=!connected||!has||state.sending; if(els.btnManualNext)els.btnManualNext.disabled=!connected||!has||state.sending; if(els.btnPlayLoop)els.btnPlayLoop.disabled=!connected||!has||state.sending; if(els.btnPlayPingPong)els.btnPlayPingPong.disabled=!connected||!has||state.sending; els.blePill.textContent=connected?'BLE: połączono':'BLE: brak'; els.blePill.classList.toggle('ok',connected); els.blePill.classList.toggle('bad',!connected)}
+$('btnUndo').onclick=()=>{if(state.selected){currentFrame().objects=currentFrame().objects.filter(o=>o.id!==state.selected);state.selected=null}else currentFrame().objects.pop();render();renderFrames()}; $('btnDeleteSelected').onclick=()=>{if(!state.selected)return;currentFrame().objects=currentFrame().objects.filter(o=>o.id!==state.selected);state.selected=null;render();renderFrames()}; $('btnDuplicateSelected').onclick=()=>{let o=currentFrame().objects.find(x=>x.id===state.selected);if(!o)return;let n=clone(o);n.id=uid();n.name=(n.name||n.kind)+' kopia';translateObject(n,25,-25);currentFrame().objects.push(n);state.selected=n.id;render();renderFrames()}; $('btnCenterSelected').onclick=()=>{let o=currentFrame().objects.find(x=>x.id===state.selected);if(o){centerObject(o);render();renderFrames()}}; $('btnFront').onclick=()=>{let a=currentFrame().objects,i=a.findIndex(o=>o.id===state.selected);if(i>=0){let o=a.splice(i,1)[0];a.push(o);render();renderFrames()}}; $('btnBack').onclick=()=>{let a=currentFrame().objects,i=a.findIndex(o=>o.id===state.selected);if(i>=0){let o=a.splice(i,1)[0];a.unshift(o);render();renderFrames()}};
+function requireSelectedObj(){const o=selectedObject(); if(!o)alert('Najpierw zaznacz obiekt.'); return o}
+function applyScaleToSelected(sx=null,sy=null){const o=requireSelectedObj(); if(!o)return; if(sx===null)sx=(Number($('scaleX')?.value)||100)/100; if(sy===null)sy=(Number($('scaleY')?.value)||100)/100; scaleObject(o,sx,sy); if($('scaleX'))$('scaleX').value=100; if($('scaleY'))$('scaleY').value=100; render(); renderFrames()}
+if($('btnScale80'))$('btnScale80').onclick=()=>applyScaleToSelected(.8,.8); if($('btnScale120'))$('btnScale120').onclick=()=>applyScaleToSelected(1.2,1.2); if($('btnApplyScale'))$('btnApplyScale').onclick=()=>applyScaleToSelected(); if($('btnFitSelected'))$('btnFitSelected').onclick=()=>{const o=requireSelectedObj(); if(o){fitObjectToField(o);render();renderFrames()}}; if($('btnFlipX'))$('btnFlipX').onclick=()=>applyScaleToSelected(-1,1); if($('btnFlipY'))$('btnFlipY').onclick=()=>applyScaleToSelected(1,-1);
+$('btnClearFrame').onclick=()=>{if(confirm('Wyczyścić bieżącą planszę?')){currentFrame().objects=[];state.selected=null;render();renderFrames()}};
+function applyFrameLimitTo(fr,limit){fr.pointLimit=clamp(Number(limit)||300,10,800);}
+function setActiveFrameLimit(limit){applyFrameLimitTo(currentFrame(),limit); if($('maxPoints'))$('maxPoints').value=activePointLimit(); render();renderFrames();}
+if($('framePreset'))$('framePreset').onchange=()=>{if($('framePointLimit'))$('framePointLimit').value=$('framePreset').value; setActiveFrameLimit($('framePreset').value)};
+if($('framePointLimit'))$('framePointLimit').onchange=()=>setActiveFrameLimit($('framePointLimit').value);
+if($('maxPoints'))$('maxPoints').onchange=()=>setActiveFrameLimit($('maxPoints').value);
+if($('btnApplyFrameLimit'))$('btnApplyFrameLimit').onclick=()=>setActiveFrameLimit($('framePointLimit').value);
+if($('btnApplyLimitAll'))$('btnApplyLimitAll').onclick=()=>{const lim=clamp(Number($('framePointLimit').value)||300,10,800); state.frames.forEach(fr=>applyFrameLimitTo(fr,lim)); render();renderFrames();};
+if($('btnClearFrameDock'))$('btnClearFrameDock').onclick=()=>{$('btnClearFrame').click()};
+$('btnNewFrame').onclick=()=>{const fr=makeFrame(`Plansza ${String(state.frames.length+1).padStart(3,'0')}`); if($('allFramesDuration'))fr.duration=clamp(Number($('allFramesDuration').value)||fr.duration,.8,25.5); state.frames.splice(state.active+1,0,fr);state.active++;state.selected=null;render();renderFrames()}; $('btnDupFrame').onclick=()=>{const fr=clone(currentFrame());fr.name+=' kopia';state.frames.splice(state.active+1,0,fr);state.active++;state.selected=null;render();renderFrames()}; $('btnDeleteFrame').onclick=()=>{if(state.frames.length<=1){currentFrame().objects=[];render();renderFrames();return}if(confirm('Usunąć bieżącą planszę?')){state.frames.splice(state.active,1);state.active=Math.min(state.active,state.frames.length-1);state.selected=null;render();renderFrames()}}; $('btnPrevFrame').onclick=()=>{state.active=Math.max(0,state.active-1);state.selected=null;render();renderFrames()}; $('btnNextFrame').onclick=()=>{state.active=Math.min(state.frames.length-1,state.active+1);state.selected=null;render();renderFrames()}; $('btnMoveUp').onclick=()=>{if(state.active<=0)return;const f=state.frames.splice(state.active,1)[0];state.frames.splice(--state.active,0,f);render();renderFrames()}; $('btnMoveDown').onclick=()=>{if(state.active>=state.frames.length-1)return;const f=state.frames.splice(state.active,1)[0];state.frames.splice(++state.active,0,f);render();renderFrames()}; $('btnRenumber').onclick=()=>{state.frames.forEach((f,i)=>f.name=`Plansza ${String(i+1).padStart(3,'0')}`);render();renderFrames()}; $('btnClearAllFrames').onclick=()=>{if(confirm('Wyczyścić cały projekt?')){state.frames=[makeFrame('Plansza 001')];state.active=0;state.selected=null;render();renderFrames()}}; $('frameDuration').onchange=()=>{currentFrame().duration=clamp(Number($('frameDuration').value)||.8,.8,25.5); if($('allFramesDuration'))$('allFramesDuration').value=currentFrame().duration.toFixed(2); render();renderFrames()};
+function applyDurationToAllFrames(){const d=clamp(Number($('allFramesDuration')?.value)||currentFrame().duration||.8,.8,25.5); state.frames.forEach(fr=>fr.duration=d); if($('frameDuration'))$('frameDuration').value=currentFrame().duration; render();renderFrames(); setStatus(els.frameStatus,`Ustawiono czas ${d}s dla wszystkich plansz (${state.frames.length}).`)}
+if($('btnApplyDurationAll'))$('btnApplyDurationAll').onclick=applyDurationToAllFrames;
+if($('btnUseActiveDuration'))$('btnUseActiveDuration').onclick=()=>{const d=currentFrame().duration||.8; if($('allFramesDuration'))$('allFramesDuration').value=Number(d).toFixed(2); setStatus(els.frameStatus,`Skopiowano czas aktywnej planszy: ${Number(d).toFixed(2)}s.`)};
+if($('btnApplyGapAll'))$('btnApplyGapAll').onclick=()=>{const gap=clamp(Number($('frameGap').value)||0,0,5000); setStatus(els.frameStatus,`Przerwa po planszy działa globalnie przy odtwarzaniu: ${gap} ms.`)};
+['drawColor','textSize','maxPoints','framePointLimit','mobilePreviewMode','onion','grid','snap','laserPreview','laserPreviewPoints','simplify','smoothPasses','textUpper','textAscii','mirrorX','mirrorY'].forEach(id=>$(id)?.addEventListener('input',()=>{render();renderFrames()})); ['selectedSimplify','selectedSmooth','selectedPathLimit','selectedSpacing','selectedDwell'].forEach(id=>$(id)?.addEventListener('input',()=>{const o=selectedObject(); if(o){o.opt=o.opt||defaultObjOpt(); if(id==='selectedSimplify')o.opt.simplify=Number($(id).value)||0; if(id==='selectedSmooth')o.opt.smooth=Number($(id).value)||0; if(id==='selectedPathLimit')o.opt.limit=Number($(id).value)||0; if(id==='selectedSpacing')o.opt.spacing=Number($(id).value)||0; if(id==='selectedDwell')o.opt.dwell=Number($(id).value)||0;} render();renderFrames();})); $('selectedColor')?.addEventListener('input',()=>{const o=selectedObject(); if(o){setObjectColor(o,Number($('selectedColor').value)||7); render();renderFrames();}});
+function getSendOptions(frame=null){const fast=$('fastBle').checked;return{frameSeconds:frame?frame.duration:currentFrame().duration,picsPlay:$('picsPlay').checked,textStopTime:$('textStopTime').checked,fastBle:fast,autoFastDelay:$('autoFastDelay').checked,chunkDelay:fast?(Number($('fastChunkDelay').value)||0):(Number($('chunkDelay').value)||0),frameGap:clamp(Number($('frameGap').value)||0,0,5000),sendClearBetween:$('sendClearBetween')?.checked}} function hexByte(n){n=Math.round(Number(n)||0);n=clamp(n,0,255);return n.toString(16).padStart(2,'0').toUpperCase()} function hexSigned16(n){n=Math.round(Number(n)||0); if(n<0)n=0x8000|Math.min(32767,-n); n=n&0xffff; return n.toString(16).padStart(4,'0').toUpperCase()} function colorZ(color,z){return((color&15)<<4)|(z&15)} function hexToBytes(hex){const clean=hex.replace(/[^0-9a-f]/gi,'');const out=new Uint8Array(clean.length/2);for(let i=0;i<out.length;i++)out[i]=parseInt(clean.slice(i*2,i*2+2),16);return out}
+function cfgBytes(opt){const arr=[];for(let s=0;s<15;s++){if(s<=11)arr.push(0);else if(s===13&&opt.picsPlay)arr.push(Math.round(opt.frameSeconds*10));else if(s===14&&opt.textStopTime)arr.push(50);else arr.push(0)}return arr.map(hexByte).join('')} function buildPayload(points,opt){let body=cfgBytes(opt)+'00'+hexSigned16(points.length); for(const p of points)body+=hexSigned16(p.x)+hexSigned16(p.y)+hexByte(colorZ(p.color,p.z)); return body} function buildFrameCommand(fr,opt,idx=null){const payload=buildPayload(generateLaserPoints(fr),opt); if(idx!==null)return'F0F1F2'+hexByte(idx)+payload+'F4F5F6F7'; return(opt.picsPlay?'F0F1F200':'F0F1F2F3')+payload+'F4F5F6F7'} function buildEmptyCommand(opt){return(opt.picsPlay?'F0F1F200':'F0F1F2F3')+buildPayload([],opt)+'F4F5F6F7'}
+function txPropsText(){if(!state.tx?.properties)return'brak';const p=state.tx.properties,l=[];if(p.write)l.push('write');if(p.writeWithoutResponse)l.push('writeWithoutResponse');if(p.notify)l.push('notify');if(p.read)l.push('read');return l.join(', ')||'brak flag'} async function writeChunk(chunk,opt){if(opt.fastBle&&state.tx?.properties?.writeWithoutResponse&&typeof state.tx.writeValueWithoutResponse==='function'){state.lastWriteMode='withoutResponse';await state.tx.writeValueWithoutResponse(chunk);return} if(opt.fastBle&&!state.fastFallbackWarned){state.fastFallbackWarned=true;log('Fallback do writeValue. TX:',txPropsText())} state.lastWriteMode='writeValue';await state.tx.writeValue(chunk)}
+async function writeHex(hex,opt,cb){if(!state.tx)throw new Error('Brak BLE TX');const bytes=hexToBytes(hex),size=20,total=Math.ceil(bytes.length/size);state.fastFallbackWarned=false;const t0=performance.now();for(let off=0,idx=0;off<bytes.length;off+=size,idx++){if(state.abort)throw new Error('Przerwano wysyłanie');await writeChunk(bytes.slice(off,off+size),opt); if(cb)cb(idx+1,total,state.lastWriteMode);let d=opt.chunkDelay;if(opt.fastBle&&opt.autoFastDelay&&d===0&&idx%8===7)d=1;if(d>0)await sleep(d)}log(`Wysłano ${bytes.length} B / ${total} paczek / ${Math.round(performance.now()-t0)} ms / ${state.lastWriteMode}`)} async function runSending(fn){if(state.sending)return;state.sending=true;state.abort=false;updateButtons();try{await fn()}catch(e){setStatus(els.sendStatus,'Błąd: '+e.message);log('Błąd',e.message)}finally{state.sending=false;state.abort=false;updateButtons()}}
+async function connect(){if(!navigator.bluetooth){alert('Web Bluetooth niedostępny w tej przeglądarce.');return}try{setStatus(els.bleStatus,'Wybierz urządzenie BLE...');const dev=await navigator.bluetooth.requestDevice({filters:[{namePrefix:'TD5322A_'},{namePrefix:'Laser_Light_'},{services:[UUIDS.serviceA]},{services:[UUIDS.serviceB]}],optionalServices:[UUIDS.serviceA,UUIDS.serviceB]});state.device=dev;dev.addEventListener('gattserverdisconnected',()=>{state.tx=null;updateButtons();setStatus(els.bleStatus,'Rozłączono')});const server=await dev.gatt.connect();state.server=server;let service,tx,rx;try{service=await server.getPrimaryService(UUIDS.serviceA);tx=await service.getCharacteristic(UUIDS.txA);try{rx=await service.getCharacteristic(UUIDS.rxA)}catch{}}catch{service=await server.getPrimaryService(UUIDS.serviceB);tx=await service.getCharacteristic(UUIDS.txB);try{rx=await service.getCharacteristic(UUIDS.rxB)}catch{}}state.service=service;state.tx=tx;state.rx=rx;setStatus(els.bleStatus,`Połączono: ${dev.name||'(bez nazwy)'}\nTX: ${tx.uuid}\nWłaściwości: ${txPropsText()}`);log('Połączono',dev.name||'',tx.uuid,txPropsText());updateButtons()}catch(e){setStatus(els.bleStatus,'Błąd połączenia: '+e.message);log('BLE error',e.message);updateButtons()}}
+$('btnConnect').onclick=connect; $('btnDisconnect').onclick=()=>{state.abort=true;if(state.device?.gatt?.connected)state.device.gatt.disconnect();state.tx=null;updateButtons()}; $('btnBleProbe').onclick=()=>log('TX props:',txPropsText()); $('btnAbort').onclick=()=>{state.abort=true};
+async function sendFrameByIndex(i,label=''){state.active=clamp(i,0,state.frames.length-1);state.manualIndex=state.active;render();renderFrames();const fr=currentFrame(),opt=getSendOptions(fr),pts=generateLaserPoints(fr);if(opt.sendClearBetween)await writeHex(buildEmptyCommand(opt),opt);setStatus(els.sendStatus,`${label||'Plansza'} ${state.active+1}/${state.frames.length}: ${pts.length} pkt.`);await writeHex(buildFrameCommand(fr,opt),opt,(a,t,m)=>setStatus(els.sendStatus,`Plansza ${state.active+1}/${state.frames.length}; paczka ${a}/${t}; ${m}`));return fr}
+$('btnClearLaser').onclick=()=>runSending(async()=>{const opt=getSendOptions();await writeHex(buildEmptyCommand(opt),opt);setStatus(els.sendStatus,'Wysłano pustą ramkę.')});
+$('btnTest').onclick=()=>runSending(async()=>{const fr=makeFrame('test');fr.objects=[makeObject('rect',{color:7,closed:true,points:[{x:-250,y:250},{x:250,y:250},{x:250,y:-250},{x:-250,y:-250},{x:-250,y:250}]})];const opt=getSendOptions(fr);await writeHex(buildFrameCommand(fr,opt),opt);setStatus(els.sendStatus,'Wysłano testowy prostokąt.')});
+$('btnSendCurrent').onclick=()=>runSending(async()=>{await sendFrameByIndex(state.active,'Bieżąca plansza');setStatus(els.sendStatus,'Wysłano bieżącą planszę.')});
+$('btnManualCurrent').onclick=()=>$('btnSendCurrent').click();
+$('btnManualPrev').onclick=()=>runSending(async()=>{const i=(state.active-1+state.frames.length)%state.frames.length;await sendFrameByIndex(i,'Ręcznie');setStatus(els.sendStatus,'Wysłano poprzednią planszę.')});
+$('btnManualNext').onclick=()=>runSending(async()=>{const i=(state.active+1)%state.frames.length;await sendFrameByIndex(i,'Ręcznie');setStatus(els.sendStatus,'Wysłano następną planszę.')});
+async function playSequence(mode='once'){let dir=1,i=0;while(!state.abort){await sendFrameByIndex(i,mode==='once'?'Sekwencja':mode==='loop'?'Pętla':'Ping-pong');const fr=state.frames[i],opt=getSendOptions(fr);await sleep(Math.max(0,fr.duration*1000)+opt.frameGap);if(mode==='once'){i++; if(i>=state.frames.length)break}else if(mode==='loop'){i=(i+1)%state.frames.length}else if(mode==='pingpong'){if(state.frames.length<=1){i=0}else{i+=dir;if(i>=state.frames.length){dir=-1;i=state.frames.length-2}if(i<0){dir=1;i=1}}}}
+}
+$('btnPlayPhone').onclick=()=>runSending(async()=>{await playSequence('once');setStatus(els.sendStatus,'Zakończono odtwarzanie raz.')});
+$('btnPlayLoop').onclick=()=>runSending(async()=>{await playSequence('loop');setStatus(els.sendStatus,'Pętla przerwana lub zakończona.')});
+$('btnPlayPingPong').onclick=()=>runSending(async()=>{await playSequence('pingpong');setStatus(els.sendStatus,'Ping-pong przerwany lub zakończony.')});
+function saveProject(){const project={format:'light-elf-sequence',version:18,savedAt:new Date().toISOString(),settings:{maxPoints:Number($('maxPoints').value),frameGap:Number($('frameGap').value),fastBle:$('fastBle').checked,routeOptimize:$('routeOptimize')?.checked,mirrorX:$('mirrorX')?.checked,mirrorY:$('mirrorY')?.checked},frames:state.frames};const blob=new Blob([JSON.stringify(project,null,2)],{type:'application/json'});downloadBlob(blob,'lightelf_mobile_project.lightseq.json')} function normalizeFrame(f,i){return{name:f.name||`Plansza ${String(i+1).padStart(3,'0')}`,duration:clamp(Number(f.duration)||.8,.8,25.5),type:f.type||'draw',pointLimit:clamp(Number(f.pointLimit)||300,10,800),objects:Array.isArray(f.objects)?f.objects:(Array.isArray(f.paths)?f.paths.map((p,j)=>({...p,id:p.id||uid(),name:p.name||p.kind||`ścieżka ${j+1}`})):[])}} function loadProjectText(txt){const data=JSON.parse(txt);if(!Array.isArray(data.frames))throw new Error('Brak frames[]');state.frames=data.frames.map(normalizeFrame);if(!state.frames.length)state.frames=[makeFrame('Plansza 001')];state.active=0;state.selected=null;if(data.settings?.maxPoints)$('maxPoints').value=data.settings.maxPoints;if(data.settings?.frameGap!==undefined)$('frameGap').value=data.settings.frameGap;if(data.settings?.routeOptimize!==undefined&&$('routeOptimize'))$('routeOptimize').checked=!!data.settings.routeOptimize;if(data.settings?.mirrorX!==undefined&&$('mirrorX'))$('mirrorX').checked=!!data.settings.mirrorX;if(data.settings?.mirrorY!==undefined&&$('mirrorY'))$('mirrorY').checked=!!data.settings.mirrorY;render();renderFrames();log('Wczytano projekt',state.frames.length)} $('btnSaveProject').onclick=saveProject; $('btnLoadProject').onclick=()=>$('projectInput').click(); $('projectInput').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{loadProjectText(r.result)}catch(err){alert('Błąd wczytania: '+err.message)}};r.readAsText(f);e.target.value=''};
+if($('btnImportSvg'))$('btnImportSvg').onclick=()=>$('svgInput').click();
+if($('svgInput'))$('svgInput').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{importSvgText(r.result,f.name)}catch(err){alert('Błąd importu SVG: '+err.message);setStatus(els.projectStatus,'Błąd importu SVG: '+err.message)}};r.readAsText(f);e.target.value=''};
+if($('btnImportIlda'))$('btnImportIlda').onclick=()=>$('ildInput').click();
+if($('ildInput'))$('ildInput').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{importIldaBuffer(r.result,f.name)}catch(err){alert('Błąd importu ILD: '+err.message);setStatus(els.projectStatus,'Błąd importu ILD: '+err.message)}};r.readAsArrayBuffer(f);e.target.value=''};
+
+function parseSvgColor(raw,fallback){
+  if(!raw||raw==='none'||raw==='transparent')return fallback;
+  raw=String(raw).trim().toLowerCase();
+  const named={red:[255,0,0],green:[0,255,0],blue:[0,0,255],yellow:[255,255,0],cyan:[0,255,255],aqua:[0,255,255],magenta:[255,0,255],fuchsia:[255,0,255],white:[255,255,255],black:[0,0,0]};
+  let rgb=null;
+  if(named[raw])rgb=named[raw];
+  else if(/^#([0-9a-f]{3})$/i.test(raw)){const m=raw.match(/^#([0-9a-f]{3})$/i)[1];rgb=[parseInt(m[0]+m[0],16),parseInt(m[1]+m[1],16),parseInt(m[2]+m[2],16)];}
+  else if(/^#([0-9a-f]{6})$/i.test(raw)){const m=raw.match(/^#([0-9a-f]{6})$/i)[1];rgb=[parseInt(m.slice(0,2),16),parseInt(m.slice(2,4),16),parseInt(m.slice(4,6),16)];}
+  else if(/^rgba?\(/.test(raw)){const nums=raw.match(/[\d.]+/g)||[];if(nums.length>=3)rgb=[Number(nums[0]),Number(nums[1]),Number(nums[2])];}
+  if(!rgb)return fallback;
+  if(rgb[0]+rgb[1]+rgb[2]<80)return fallback; // czarne kontury SVG zwykle mają świecić aktualnym kolorem, nie blankingiem
+  const palette={1:[255,0,0],2:[0,255,0],3:[0,0,255],4:[255,255,0],5:[0,255,255],6:[255,0,255],7:[255,255,255]};
+  let best=fallback,bd=Infinity;for(const [k,v] of Object.entries(palette)){const d=(rgb[0]-v[0])**2+(rgb[1]-v[1])**2+(rgb[2]-v[2])**2;if(d<bd){bd=d;best=Number(k)}}
+  return best;
+}
+function elementLaserColor(el,fallback){
+  if(!$('svgUseColors')?.checked)return fallback;
+  const stroke=el.getAttribute('stroke')||el.style?.stroke||getComputedStyle(el).stroke;
+  const fill=el.getAttribute('fill')||el.style?.fill||getComputedStyle(el).fill;
+  return parseSvgColor(stroke&&stroke!=='none'?stroke:fill,fallback);
+}
+function applySvgMatrix(pt,m){
+  if(!m)return{x:pt.x,y:pt.y};
+  return{x:m.a*pt.x+m.c*pt.y+m.e,y:m.b*pt.x+m.d*pt.y+m.f};
+}
+function sampleSvgGeometry(el,step){
+  if(typeof el.getTotalLength!=='function'||typeof el.getPointAtLength!=='function')return null;
+  let len=0;try{len=el.getTotalLength()}catch{return null}
+  if(!isFinite(len)||len<=0)return null;
+  const tag=el.tagName.toLowerCase();
+  const closed=tag==='polygon'||tag==='rect'||tag==='circle'||tag==='ellipse'||(tag==='path'&&/[zZ]\s*$|[zZ][\s,]/.test(el.getAttribute('d')||''));
+  const n=clamp(Math.ceil(len/Math.max(2,step))+1,2,1600);
+  const m=typeof el.getCTM==='function'?el.getCTM():null;
+  const pts=[];
+  for(let i=0;i<n;i++){
+    const p=el.getPointAtLength(len*(i/(n-1)));
+    pts.push(applySvgMatrix({x:p.x,y:p.y},m));
+  }
+  return{points:pts,closed};
+}
+function importSvgText(txt,fileName='import.svg'){
+  const doc=new DOMParser().parseFromString(txt,'image/svg+xml');
+  if(doc.querySelector('parsererror'))throw new Error('Nie udało się odczytać SVG.');
+  const src=doc.documentElement;
+  if(!src||src.tagName.toLowerCase()!=='svg')throw new Error('Plik nie wygląda jak SVG.');
+  const holder=document.createElement('div');
+  holder.style.cssText='position:absolute;left:-100000px;top:-100000px;width:1200px;height:1200px;overflow:visible;pointer-events:none;opacity:0.01';
+  const svg=document.importNode(src,true);
+  svg.removeAttribute('display');svg.style.display='block';svg.style.visibility='visible';
+  if(!svg.getAttribute('width'))svg.setAttribute('width','1200');
+  if(!svg.getAttribute('height'))svg.setAttribute('height','1200');
+  holder.appendChild(svg);document.body.appendChild(holder);
+  try{
+    const step=clamp(Number($('svgStep')?.value)||14,2,80);
+    const nodes=[...svg.querySelectorAll('path,line,polyline,polygon,rect,circle,ellipse')].filter(el=>!el.closest('defs,clipPath,mask,pattern,symbol,marker'));
+    const raw=[];const fallback=currentColor();
+    for(const el of nodes){
+      const sampled=sampleSvgGeometry(el,step);
+      if(!sampled||sampled.points.length<2)continue;
+      raw.push({color:elementLaserColor(el,fallback),closed:sampled.closed,points:sampled.points});
+    }
+    if(!raw.length)throw new Error('Nie znaleziono obsługiwanych ścieżek. Zamień tekst/obiekty w SVG na ścieżki.');
+    const xs=[],ys=[];raw.forEach(ch=>ch.points.forEach(p=>{xs.push(p.x);ys.push(p.y)}));
+    const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+    const w=Math.max(1,maxX-minX),h=Math.max(1,maxY-minY),cx=(minX+maxX)/2,cy=(minY+maxY)/2;
+    const scale=Math.min(720/w,720/h);
+    const children=raw.map(ch=>({color:ch.color,closed:ch.closed,points:removeNearDuplicates(ch.points.map(p=>({x:(p.x-cx)*scale,y:-(p.y-cy)*scale})),.35)})).filter(ch=>ch.points.length>=2);
+    if(!children.length)throw new Error('Po dopasowaniu nie zostały użyteczne ścieżki.');
+    const target=$('svgTarget')?.value||'current';
+    let fr=currentFrame();
+    if(target==='new'){
+      fr=makeFrame(`SVG ${String(state.frames.length+1).padStart(3,'0')}`);
+      state.frames.splice(state.active+1,0,fr);state.active++;state.selected=null;
+    }
+    const obj=makeObject('svg',{name:'SVG: '+String(fileName).replace(/\.svg$/i,'').slice(0,24),color:fallback,children,opt:{simplify:0,smooth:0,limit:0,spacing:0,dwell:0}});
+    fr.objects.push(obj);state.selected=obj.id;
+    render();renderFrames();setActiveTab('drawTab');
+    const pts=generateLaserPoints(fr).length;
+    setStatus(els.drawStatus,`Wczytano SVG: ${children.length} ścieżek, ${children.reduce((a,c)=>a+c.points.length,0)} pkt źródłowych. Plansza do lasera: ${pts} pkt.`);
+    setStatus(els.projectStatus,`Wczytano SVG „${fileName}”: ${children.length} ścieżek. Użyj globalnego limitu punktów, jeśli rysunek jest zbyt ciężki.`);
+  } finally {holder.remove()}
+}
+
+
+function nearestLaserColorFromRgb(r,g,b,fallback=currentColor()){
+  if(r+g+b<32)return fallback;
+  const palette={1:[255,0,0],2:[0,255,0],3:[0,0,255],4:[255,255,0],5:[0,255,255],6:[255,0,255],7:[255,255,255]};
+  let best=fallback,bd=Infinity;for(const [k,v] of Object.entries(palette)){const d=(r-v[0])**2+(g-v[1])**2+(b-v[2])**2;if(d<bd){bd=d;best=Number(k)}}
+  return best;
+}
+function ildaIndexColor(idx,fallback=currentColor()){
+  // Uproszczona paleta: wiele plików ILDA używa własnych palet, więc bez sekcji palette
+  // traktujemy indeks jako orientacyjny. Czarne/blankowane punkty i tak wynikają ze statusu.
+  const pal={0:7,1:1,2:4,3:2,4:5,5:3,6:6,7:7,8:1,9:2,10:3,11:4,12:5,13:6,14:7,15:7};
+  return pal[idx%16]||fallback;
+}
+function splitIldaRecordsToPaths(records){
+  const paths=[]; let cur=[]; let curColor=currentColor();
+  const flush=()=>{if(cur.length>=2)paths.push({color:curColor,closed:false,points:cur});cur=[]};
+  for(const r of records){
+    if(r.blank){flush(); continue;}
+    if(!cur.length)curColor=r.color||currentColor();
+    else if((r.color||curColor)!==curColor){flush();curColor=r.color||currentColor();}
+    cur.push({x:r.x,y:r.y});
+    if(r.last)flush();
+  }
+  flush();
+  return paths;
+}
+function normalizeIldaPaths(paths){
+  if(!$('ildCenterScale')?.checked)return paths;
+  const pts=[];paths.forEach(p=>p.points.forEach(q=>pts.push(q)));if(!pts.length)return paths;
+  const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y);const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+  const w=Math.max(1,maxX-minX),h=Math.max(1,maxY-minY),cx=(minX+maxX)/2,cy=(minY+maxY)/2,scale=Math.min(720/w,720/h,1.8);
+  return paths.map(p=>({...p,points:p.points.map(q=>({x:(q.x-cx)*scale,y:(q.y-cy)*scale}))}));
+}
+function importIldaBuffer(buffer,fileName='import.ild'){
+  const view=new DataView(buffer);let off=0;const frames=[];const useColors=$('ildUseColors')?.checked!==false;
+  const readStr=(pos,n)=>{let s='';for(let i=0;i<n&&pos+i<view.byteLength;i++)s+=String.fromCharCode(view.getUint8(pos+i));return s};
+  while(off+32<=view.byteLength){
+    if(readStr(off,4)!=='ILDA')throw new Error('Brak nagłówka ILDA przy bajcie '+off+'.');
+    const format=view.getUint8(off+7);
+    const count=view.getUint16(off+24,false);
+    const frameNo=view.getUint16(off+26,false);
+    off+=32;
+    if(count===0)break;
+    let recLen=0;
+    if(format===0)recLen=8; else if(format===1)recLen=6; else if(format===4)recLen=10; else if(format===5)recLen=8; else if(format===2){recLen=3; off+=count*recLen; continue;} else throw new Error('Nieobsługiwany format ILDA: '+format+'.');
+    if(off+count*recLen>view.byteLength)throw new Error('Plik kończy się w środku ramki ILDA.');
+    const records=[];
+    for(let i=0;i<count;i++){
+      let x=0,y=0,status=0,color=currentColor();
+      if(format===0){x=view.getInt16(off,false);y=view.getInt16(off+2,false);status=view.getUint8(off+6);color=ildaIndexColor(view.getUint8(off+7));off+=8;}
+      else if(format===1){x=view.getInt16(off,false);y=view.getInt16(off+2,false);status=view.getUint8(off+4);color=ildaIndexColor(view.getUint8(off+5));off+=6;}
+      else if(format===4){x=view.getInt16(off,false);y=view.getInt16(off+2,false);status=view.getUint8(off+6);const b=view.getUint8(off+7),g=view.getUint8(off+8),r=view.getUint8(off+9);color=useColors?nearestLaserColorFromRgb(r,g,b):currentColor();off+=10;}
+      else if(format===5){x=view.getInt16(off,false);y=view.getInt16(off+2,false);status=view.getUint8(off+4);const b=view.getUint8(off+5),g=view.getUint8(off+6),r=view.getUint8(off+7);color=useColors?nearestLaserColorFromRgb(r,g,b):currentColor();off+=8;}
+      records.push({x:clamp((x/32767)*380,-420,420),y:clamp((y/32767)*380,-420,420),blank:!!(status&64),last:!!(status&128),color});
+    }
+    let paths=normalizeIldaPaths(splitIldaRecordsToPaths(records)).filter(p=>p.points.length>=2);
+    if(paths.length){
+      const fr=makeFrame(`ILD ${String(frames.length+1).padStart(3,'0')}`);
+      fr.duration=clamp(Number($('frameDuration')?.value)||.8,.8,25.5);
+      fr.pointLimit=activePointLimit();
+      fr.objects=[makeObject('ilda',{name:`ILD: ${String(fileName).replace(/\.ild(a)?$/i,'').slice(0,24)} #${frames.length+1}`,color:currentColor(),children:paths,opt:{simplify:0,smooth:0,limit:0,spacing:0,dwell:0}})];
+      frames.push(fr);
+    }
+  }
+  if(!frames.length)throw new Error('Nie znaleziono użytecznych ramek/ścieżek ILDA.');
+  const mode=$('ildImportMode')?.value||'insert';
+  if(mode==='replace'){state.frames=frames;state.active=0;}
+  else{state.frames.splice(state.active+1,0,...frames);state.active=state.active+1;}
+  state.selected=null;render();renderFrames();setActiveTab('framesTab');
+  const total=frames.reduce((a,fr)=>a+generateLaserPoints(fr).length,0);
+  setStatus(els.projectStatus,`Wczytano ILD „${fileName}”: ${frames.length} plansz, razem ${total} pkt po aktualnych limitach. Każda ramka ILDA jest osobną planszą.`);
+}
+
+function downloadBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function makeIldaBlob(frames,use5=false){
+  frames=frames.map(fr=>generateLaserPoints(fr).map(p=>({x:clamp(p.x/380,-1,1),y:clamp(p.y/380,-1,1),blank:p.color===0,color:p.color}))).filter(f=>f.length);
+  if(!frames.length)return null;
+  const recLen=use5?8:10;let total=32;for(const fr of frames)total+=32+fr.length*recLen;
+  const buffer=new ArrayBuffer(total),view=new DataView(buffer);let off=0;const writeStr=(s,n)=>{for(let i=0;i<n;i++)view.setUint8(off++,s.charCodeAt(i)||32)};
+  for(let i=0;i<frames.length;i++){const points=frames[i];writeStr('ILDA',4);off+=3;view.setUint8(off++,use5?5:4);writeStr('LIGHTELF',8);writeStr('MOBILE  ',8);view.setUint16(off,points.length,false);off+=2;view.setUint16(off,i,false);off+=2;view.setUint16(off,frames.length,false);off+=2;view.setUint8(off++,0);view.setUint8(off++,0);for(let j=0;j<points.length;j++){const p=points[j];view.setInt16(off,Math.round(p.x*32767),false);off+=2;view.setInt16(off,Math.round(p.y*32767),false);off+=2;if(!use5){view.setInt16(off,0,false);off+=2}let status=p.blank?64:0;if(j===points.length-1)status|=128;view.setUint8(off++,status);const rgb=p.blank?[0,0,0]:colorToRgb(p.color);view.setUint8(off++,rgb[2]);view.setUint8(off++,rgb[1]);view.setUint8(off++,rgb[0])}}
+  writeStr('ILDA',4);off+=3;view.setUint8(off++,use5?5:4);writeStr('        ',8);writeStr('        ',8);view.setUint16(off,0,false);off+=2;view.setUint16(off,0,false);off+=2;view.setUint16(off,0,false);off+=2;view.setUint8(off++,0);view.setUint8(off++,0);
+  return new Blob([buffer],{type:'application/octet-stream'});
+}
+function exportIlda(activeOnly=false){const use5=$('ildaFormat5').checked;const frames=activeOnly?[currentFrame()]:state.frames;const blob=makeIldaBlob(frames,use5);if(!blob){alert('Brak punktów do eksportu.');return}downloadBlob(blob,activeOnly?'lightelf_active_frame.ild':'lightelf_sequence_multiframe.ild');setStatus(els.projectStatus,`Zapisano ILD: ${frames.length} ramka/ramek, format ${use5?5:4}. Jeśli podglądarka nakłada slajdy, użyj trybu animacji albo eksportu osobnych plików.`)}
+function exportIldaFiles(){const use5=$('ildaFormat5').checked;let count=0;state.frames.forEach((fr,i)=>{const blob=makeIldaBlob([fr],use5);if(!blob)return;setTimeout(()=>downloadBlob(blob,`lightelf_frame_${String(i+1).padStart(3,'0')}.ild`),i*160);count++});if(!count)alert('Brak punktów do eksportu.');else setStatus(els.projectStatus,`Rozpoczęto pobieranie ${count} osobnych plików ILD. Przeglądarka może poprosić o zgodę na wiele pobrań.`)}
+$('btnExportIlda').onclick=()=>exportIlda(false); $('btnExportIldaSeparate').onclick=()=>exportIlda(true); $('btnExportIldaFiles').onclick=exportIldaFiles; $('selectedColor').onchange=()=>{const o=selectedObject(); if(o){setObjectColor(o,Number($('selectedColor').value)||7);render();renderFrames()}};
+function setActiveTab(id){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));document.querySelectorAll('.tabContent').forEach(x=>x.classList.toggle('active',x.id===id))}
+document.addEventListener('keydown',ev=>{if(['INPUT','TEXTAREA','SELECT'].includes(ev.target.tagName))return;if(ev.key==='Delete'||ev.key==='Backspace')$('btnDeleteSelected').click();if(ev.key==='z'&&(ev.ctrlKey||ev.metaKey)){$('btnUndo').click();ev.preventDefault()}if(ev.key==='1')setTool('select');if(ev.key==='2')setTool('pen');if(ev.key==='3')setTool('line');if(ev.key==='4')setTool('ellipse');if(ev.key==='5')setTool('rect');if(ev.key==='6')setTool('text');if(ev.key==='7')setTool('eraser')});
+render();renderFrames();updateButtons();setActiveTab('drawTab');
+})();
+</script>
+</body>
+</html>
